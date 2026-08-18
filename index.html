@@ -350,20 +350,45 @@
         }
 
         .project-img-wrapper {
+            /* Fixed dimensions — CRITICAL to prevent SVG overflow */
+            width: 100%;
+            height: 220px;
             overflow: hidden;
             border-radius: 0.75rem;
             border: 1px solid var(--outline);
-            background: var(--surface);
-            transition: border-color 0.4s, transform 0.4s;
+            transition: border-color 0.45s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.45s ease;
+            position: relative;
+            isolation: isolate; /* stacking context to contain animations */
+        }
+
+        /* Shimmer overlay on hover */
+        .project-img-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.06) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+            pointer-events: none;
+            border-radius: 0.75rem;
+            z-index: 1;
+        }
+
+        .project-card:hover .project-img-wrapper::after {
+            transform: translateX(100%);
         }
 
         .project-card:hover .project-img-wrapper {
             border-color: transparent;
-            transform: translateY(-2px);
+            transform: translateY(-3px);
         }
 
         .project-img {
-            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: fill; /* fills the fixed-size wrapper exactly */
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
         }
 
         .role-rotator span {
@@ -377,25 +402,30 @@
             opacity: 0.6;
         }
 
-        /* Hover Zoom Animations */
+        /* Hover Scale Animations per project with subtle brightness boost */
         .proj-novella:hover .project-img {
-            transform: scale(1.04);
+            transform: scale(1.03);
+            filter: brightness(1.08) saturate(1.12);
         }
 
         .proj-aegis:hover .project-img {
-            transform: scale(1.04);
+            transform: scale(1.03);
+            filter: brightness(1.08) saturate(1.12);
         }
 
         .proj-sentinel:hover .project-img {
-            transform: translateX(-6px) scale(1.04);
+            transform: scale(1.03) translateX(-4px);
+            filter: brightness(1.08) saturate(1.12);
         }
 
         .proj-arogya:hover .project-img {
-            transform: translateY(-6px) scale(1.04);
+            transform: scale(1.03) translateY(-4px);
+            filter: brightness(1.08) saturate(1.12);
         }
 
         .proj-shake:hover .project-img {
-            transform: scale(1.04);
+            transform: scale(1.03);
+            filter: brightness(1.08) saturate(1.15);
         }
 
         /* Project action buttons hover effects */
@@ -604,40 +634,7 @@
         }
 
 
-        /* Interactive Spotlight Reveal on hover */
-        .reveal-container {
-            position: relative;
-            cursor: crosshair;
-        }
-
-        .reveal-container .base-layer {
-            filter: grayscale(100%) brightness(35%);
-            transition: filter 0.4s ease;
-        }
-
-        .reveal-container:hover .base-layer {
-            filter: grayscale(100%) brightness(48%);
-        }
-
-        .reveal-container .reveal-layer {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            --x: var(--mouse-x, 50%);
-            --y: var(--mouse-y, 50%);
-            clip-path: circle(0px at var(--x) var(--y));
-            transition: clip-path 0.18s ease-out;
-            will-change: clip-path;
-            transform: translate3d(0, 0, 0);
-            backface-visibility: hidden;
-        }
-
-        .reveal-container:hover .reveal-layer {
-            clip-path: circle(70px at var(--x) var(--y));
-        }
+        /* Clean Project Image presentation */
 
 
         /* ── Dramatic circular clip-path wipe View Transition for theme toggles ── */
@@ -1140,7 +1137,7 @@
 
             <div style="display:flex;flex-direction:column;gap:22px">
 
-                <!-- 1. Novellaio (AI Story Weaver) -->
+                <!-- 1. Novellaio -->
                 <div class="bento-card reveal-on-scroll project-card blueprint-grid rounded-2xl proj-novella"
                     style="overflow:hidden;transition:all 0.4s ease-in-out;">
                     <div class="grid grid-cols-1 md:grid-cols-12 gap-6" style="padding:22px;">
@@ -1185,17 +1182,9 @@
                             </div>
                         </div>
 
-                        <div class="md:col-span-5 flex items-center justify-center">
-                            <div class="project-img-wrapper reveal-container"
-                                style="width:100%;height:100%;min-height:180px;max-height:220px;overflow:hidden;border-radius:0.75rem;border:1px solid var(--outline);background:#140728;position:relative;">
-                                <!-- Base Layer (Darkened/Grayscale) -->
-                                <img src="novellaio.svg" alt="Novellaio AI Story Weaver" class="project-img base-layer"
-                                    style="width:100%;height:100%;object-fit:cover;display:block;">
-                                <!-- Reveal Layer (Full Color Spotlight) -->
-                                <div class="reveal-layer">
-                                    <img src="novellaio.svg" alt="Novellaio AI Story Weaver" class="project-img"
-                                        style="width:100%;height:100%;object-fit:cover;display:block;">
-                                </div>
+                        <div class="md:col-span-5">
+                            <div class="project-img-wrapper" style="background:#0b0716;">
+                                <img src="novellaio.svg" alt="Novellaio AI Story Studio" class="project-img" width="800" height="420">
                             </div>
                         </div>
                     </div>
@@ -1243,17 +1232,9 @@
                             </div>
                         </div>
 
-                        <div class="md:col-span-5 flex items-center justify-center">
-                            <div class="project-img-wrapper reveal-container"
-                                style="width:100%;height:100%;min-height:180px;max-height:220px;overflow:hidden;border-radius:0.75rem;border:1px solid var(--outline);background:#050a15;position:relative;">
-                                <!-- Base Layer (Darkened/Grayscale) -->
-                                <img src="aegis-ai.svg" alt="AEGIS.AI Architecture" class="project-img base-layer"
-                                    style="width:100%;height:100%;object-fit:cover;display:block;">
-                                <!-- Reveal Layer (Full Color Spotlight) -->
-                                <div class="reveal-layer">
-                                    <img src="aegis-ai.svg" alt="AEGIS.AI Architecture" class="project-img"
-                                        style="width:100%;height:100%;object-fit:cover;display:block;">
-                                </div>
+                        <div class="md:col-span-5">
+                            <div class="project-img-wrapper" style="background:#04080f;">
+                                <img src="aegis-ai.svg" alt="AEGIS.AI Behavioral Threat Monitor" class="project-img" width="800" height="420">
                             </div>
                         </div>
                     </div>
@@ -1304,17 +1285,9 @@
                             </div>
                         </div>
 
-                        <div class="md:col-span-5 flex items-center justify-center">
-                            <div class="project-img-wrapper reveal-container"
-                                style="width:100%;height:100%;min-height:180px;max-height:220px;overflow:hidden;border-radius:0.75rem;border:1px solid var(--outline);background:#0f0728;position:relative;">
-                                <!-- Base Layer (Darkened/Grayscale) -->
-                                <img src="bio-sentinel.svg" alt="Bio-SentinelX Architecture" class="project-img base-layer"
-                                    style="width:100%;height:100%;object-fit:cover;display:block;">
-                                <!-- Reveal Layer (Full Color Spotlight) -->
-                                <div class="reveal-layer">
-                                    <img src="bio-sentinel.svg" alt="Bio-SentinelX Architecture" class="project-img"
-                                        style="width:100%;height:100%;object-fit:cover;display:block;">
-                                </div>
+                        <div class="md:col-span-5">
+                            <div class="project-img-wrapper" style="background:#0f0728;">
+                                <img src="bio-sentinel.svg" alt="Bio-SentinelX RAG Biomedical Engine" class="project-img" width="800" height="420">
                             </div>
                         </div>
                     </div>
@@ -1365,17 +1338,9 @@
                             </div>
                         </div>
 
-                        <div class="md:col-span-5 flex items-center justify-center">
-                            <div class="project-img-wrapper reveal-container"
-                                style="width:100%;height:100%;min-height:180px;max-height:220px;overflow:hidden;border-radius:0.75rem;border:1px solid var(--outline);background:#041a14;position:relative;">
-                                <!-- Base Layer (Darkened/Grayscale) -->
-                                <img src="arogya-ai.svg" alt="Arogya AI Architecture" class="project-img base-layer"
-                                    style="width:100%;height:100%;object-fit:cover;display:block;">
-                                <!-- Reveal Layer (Full Color Spotlight) -->
-                                <div class="reveal-layer">
-                                    <img src="arogya-ai.svg" alt="Arogya AI Architecture" class="project-img"
-                                        style="width:100%;height:100%;object-fit:cover;display:block;">
-                                </div>
+                        <div class="md:col-span-5">
+                            <div class="project-img-wrapper" style="background:#031a10;">
+                                <img src="arogya-ai.svg" alt="Arogya AI Clinical Diagnostic Pipeline" class="project-img" width="800" height="420">
                             </div>
                         </div>
                     </div>
@@ -1424,17 +1389,9 @@
                             </div>
                         </div>
 
-                        <div class="md:col-span-5 flex items-center justify-center">
-                            <div class="project-img-wrapper reveal-container"
-                                style="width:100%;height:100%;min-height:180px;max-height:220px;overflow:hidden;border-radius:0.75rem;border:1px solid var(--outline);background:#1f0a0a;position:relative;">
-                                <!-- Base Layer (Darkened/Grayscale) -->
-                                <img src="shake-alert.svg" alt="ShakeAlert Architecture" class="project-img base-layer"
-                                    style="width:100%;height:100%;object-fit:cover;display:block;">
-                                <!-- Reveal Layer (Full Color Spotlight) -->
-                                <div class="reveal-layer">
-                                    <img src="shake-alert.svg" alt="ShakeAlert Architecture" class="project-img"
-                                        style="width:100%;height:100%;object-fit:cover;display:block;">
-                                </div>
+                        <div class="md:col-span-5">
+                            <div class="project-img-wrapper" style="background:#1a0404;">
+                                <img src="shake-alert.svg" alt="ShakeAlert Seismic Telemetry Platform" class="project-img" width="800" height="420">
                             </div>
                         </div>
                     </div>
@@ -2488,20 +2445,7 @@
                 }
 
 
-                // ── Interactive Spotlight mouse tracking ──
-                document.querySelectorAll('.reveal-container').forEach(function (container) {
-                    container.addEventListener('mousemove', function (e) {
-                        var rect = container.getBoundingClientRect();
-                        var x = ((e.clientX - rect.left) / rect.width) * 100;
-                        var y = ((e.clientY - rect.top) / rect.height) * 100;
-                        container.style.setProperty('--mouse-x', x + '%');
-                        container.style.setProperty('--mouse-y', y + '%');
-                    });
-                    container.addEventListener('mouseleave', function () {
-                        container.style.setProperty('--mouse-x', '50%');
-                        container.style.setProperty('--mouse-y', '50%');
-                    });
-                });
+                // Spotlight mouse tracking removed
 
                 // ── Tactile scroll transition sound & Scroll-spy ──
                 var activeSection = '';

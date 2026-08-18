@@ -1,197 +1,200 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="100%" height="100%" overflow="hidden">
   <defs>
-    <!-- Gradients -->
-    <linearGradient id="bg-grad-novella" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#140728" />
-      <stop offset="50%" stop-color="#0a0316" />
-      <stop offset="100%" stop-color="#030108" />
+    <linearGradient id="nv-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0716"/>
+      <stop offset="40%" stop-color="#140c2b"/>
+      <stop offset="100%" stop-color="#090514"/>
     </linearGradient>
-    <linearGradient id="cosmic-pink" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ec4899" />
-      <stop offset="50%" stop-color="#a855f7" />
-      <stop offset="100%" stop-color="#6366f1" />
+    <radialGradient id="nv-aura" cx="38%" cy="50%" r="60%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#6366f1" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0b0716" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nv-prism-l" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f3e8ff"/>
+      <stop offset="50%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#7e22ce"/>
     </linearGradient>
-    <linearGradient id="gold-amber" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#f59e0b" />
-      <stop offset="100%" stop-color="#fbbf24" />
+    <linearGradient id="nv-prism-r" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="50%" stop-color="#9333ea"/>
+      <stop offset="100%" stop-color="#4c1d95"/>
     </linearGradient>
-    <linearGradient id="flow-grad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ec4899" />
-      <stop offset="100%" stop-color="#06b6d4" />
+    <linearGradient id="nv-prism-b" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#581c87"/>
+      <stop offset="100%" stop-color="#3b0764"/>
     </linearGradient>
-    <pattern id="story-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#3b0764" stroke-width="0.5" stroke-opacity="0.3" />
-    </pattern>
-    <filter id="cosmic-glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    <linearGradient id="nv-gline" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c084fc" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#c084fc" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="nv-ray" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#e9d5ff" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#c084fc" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="nv-glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="blur1"/>
+      <feGaussianBlur stdDeviation="22" result="blur2"/>
+      <feMerge><feMergeNode in="blur2"/><feMergeNode in="blur1"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-    <filter id="subtle-glow" x="-10%" y="-10%" width="120%" height="120%">
-      <feGaussianBlur stdDeviation="2.5" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    <filter id="nv-softglow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feComposite in="SourceGraphic" in2="b" operator="over"/>
     </filter>
-
+    <clipPath id="nv-clip">
+      <rect width="800" height="420"/>
+    </clipPath>
     <style>
-      @keyframes branch-pulse {
-        0%, 100% { filter: drop-shadow(0 0 4px #ec4899); opacity: 0.95; }
-        50% { filter: drop-shadow(0 0 12px #a855f7); opacity: 1; }
+      @keyframes nv-float {
+        0%,100%{transform:translateY(0px)}
+        50%{transform:translateY(-10px)}
       }
-      @keyframes dash-flow {
-        0% { stroke-dashoffset: 40; }
-        100% { stroke-dashoffset: 0; }
+      @keyframes nv-sparkle {
+        0%,100%{opacity:0.25}
+        50%{opacity:1}
       }
-      @keyframes wave-flow {
-        0% { transform: translateX(0); }
-        50% { transform: translateX(-15px) scaleY(1.15); }
-        100% { transform: translateX(0); }
+      @keyframes nv-shimmer {
+        0%,100%{opacity:0.4}
+        50%{opacity:1}
       }
-      @keyframes float-badge {
-        0%, 100% { transform: translateY(0); }
-        50% { transform: translateY(-3px); }
+      @keyframes nv-rotate-orbit {
+        from{transform:rotate(0deg)}
+        to{transform:rotate(360deg)}
       }
-      @keyframes beacon-ping {
-        0% { r: 3.5px; opacity: 1; }
-        70% { r: 8px; opacity: 0; }
-        100% { r: 3.5px; opacity: 0; }
+      @keyframes nv-glow-pulse {
+        0%,100%{opacity:0.35}
+        50%{opacity:0.65}
       }
-      .anim-branch { animation: branch-pulse 4s ease-in-out infinite; }
-      .anim-flow-line { stroke-dasharray: 6, 4; animation: dash-flow 2.5s linear infinite; }
-      .anim-wave { transform-origin: center; animation: wave-flow 3.5s ease-in-out infinite; }
-      .anim-float { animation: float-badge 3s ease-in-out infinite; }
-      .anim-beacon { animation: beacon-ping 2s cubic-bezier(0, 0.2, 0.8, 1) infinite; }
+      @keyframes nv-pill-in {
+        from{opacity:0;transform:translateX(-8px)}
+        to{opacity:1;transform:translateX(0)}
+      }
+      @keyframes nv-scanline-anim {
+        0%{transform:translateY(0px);opacity:0.04}
+        40%{opacity:0.07}
+        100%{transform:translateY(420px);opacity:0}
+      }
+      .nv-prism-group { animation: nv-float 4s ease-in-out infinite; }
+      .nv-star1 { animation: nv-sparkle 2.1s ease-in-out infinite; }
+      .nv-star2 { animation: nv-sparkle 1.7s 0.4s ease-in-out infinite; }
+      .nv-star3 { animation: nv-sparkle 2.5s 0.9s ease-in-out infinite; }
+      .nv-star4 { animation: nv-sparkle 1.9s 1.3s ease-in-out infinite; }
+      .nv-aura-rect { animation: nv-glow-pulse 3s ease-in-out infinite; }
+      .nv-orbit-wrap { transform-origin: 288px 195px; animation: nv-rotate-orbit 14s linear infinite; }
+      .nv-orbit-wrap2 { transform-origin: 288px 195px; animation: nv-rotate-orbit 22s linear infinite reverse; }
+      .nv-gline-anim { animation: nv-shimmer 2.5s ease-in-out infinite; }
+      .nv-pill1 { animation: nv-pill-in 0.5s 0.2s both; }
+      .nv-pill2 { animation: nv-pill-in 0.5s 0.4s both; }
+      .nv-pill3 { animation: nv-pill-in 0.5s 0.6s both; }
+      .nv-pill4 { animation: nv-pill-in 0.5s 0.8s both; }
+      .nv-pill5 { animation: nv-pill-in 0.5s 1.0s both; }
+      .nv-beam { animation: nv-shimmer 3s ease-in-out infinite; }
+      .nv-scanline { animation: nv-scanline-anim 5s linear infinite; }
     </style>
   </defs>
 
-  <!-- Background Base -->
-  <rect width="640" height="400" rx="16" fill="url(#bg-grad-novella)" />
-  <rect width="640" height="400" rx="16" fill="url(#story-grid)" />
-  <rect width="640" height="400" rx="16" fill="none" stroke="#701a75" stroke-width="1.2" stroke-opacity="0.5" />
+  <!-- Clipped content group to prevent overflow -->
+  <g clip-path="url(#nv-clip)">
+    <!-- Background -->
+    <rect width="800" height="420" fill="url(#nv-bg)"/>
+    <rect width="800" height="420" fill="url(#nv-aura)" class="nv-aura-rect"/>
 
-  <!-- Window Header Bar -->
-  <rect x="0" y="0" width="640" height="42" rx="16" fill="#240a34" fill-opacity="0.8" />
-  <line x1="0" y1="42" x2="640" y2="42" stroke="#701a75" stroke-width="1" stroke-opacity="0.5" />
-  <circle cx="24" cy="21" r="5" fill="#ef4444" opacity="0.85" />
-  <circle cx="40" cy="21" r="5" fill="#f59e0b" opacity="0.85" />
-  <circle cx="56" cy="21" r="5" fill="#10b981" opacity="0.85" />
+    <!-- Scanline (contained within clip) -->
+    <rect x="0" y="-4" width="800" height="3" fill="#c084fc" class="nv-scanline"/>
 
-  <text x="80" y="25" fill="#f0abfc" font-family="'Space Grotesk', -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1">NOVELLAIO // MULTI-MODAL STORY STUDIO &amp; MCP AGENT</text>
-  
-  <g class="anim-float" transform="translate(500, 12)">
-    <rect width="118" height="18" rx="9" fill="#a855f7" fill-opacity="0.2" stroke="#d946ef" stroke-width="0.8" />
-    <circle cx="12" cy="9" r="3" fill="#d946ef" />
-    <circle class="anim-beacon" cx="12" cy="9" r="3" fill="none" stroke="#d946ef" stroke-width="1.2" />
-    <text x="22" y="12" fill="#fae8ff" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="600">MCP JSON-RPC 2.0</text>
-  </g>
-
-  <!-- Metric Pill 1: Branching Engine -->
-  <g transform="translate(24, 60)">
-    <rect width="180" height="68" rx="10" fill="#3b0764" fill-opacity="0.35" stroke="#701a75" stroke-width="0.8" />
-    <text x="14" y="24" fill="#d8b4fe" font-family="'Inter', sans-serif" font-size="9" font-weight="600" text-transform="uppercase" letter-spacing="0.8">Branching Engine</text>
-    <text x="14" y="52" fill="#f472b6" font-family="'Space Grotesk', sans-serif" font-size="22" font-weight="700">CYOA Tree</text>
-    <text x="120" y="50" fill="#ec4899" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="600">15 Art Styles</text>
-  </g>
-
-  <!-- Metric Pill 2: Web Audio & VFX -->
-  <g transform="translate(216, 60)">
-    <rect width="180" height="68" rx="10" fill="#3b0764" fill-opacity="0.35" stroke="#701a75" stroke-width="0.8" />
-    <text x="14" y="24" fill="#d8b4fe" font-family="'Inter', sans-serif" font-size="9" font-weight="600" text-transform="uppercase" letter-spacing="0.8">Procedural Synth</text>
-    <text x="14" y="52" fill="#38bdf8" font-family="'Space Grotesk', sans-serif" font-size="22" font-weight="700">0 Tokens</text>
-    <text x="110" y="50" fill="#0284c7" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="600">Web Audio</text>
-  </g>
-
-  <!-- Metric Pill 3: Export Engine -->
-  <g transform="translate(408, 60)">
-    <rect width="208" height="68" rx="10" fill="#3b0764" fill-opacity="0.35" stroke="#701a75" stroke-width="0.8" />
-    <text x="14" y="24" fill="#d8b4fe" font-family="'Inter', sans-serif" font-size="9" font-weight="600" text-transform="uppercase" letter-spacing="0.8">Export Studio</text>
-    <text x="14" y="52" fill="#34d399" font-family="'Space Grotesk', sans-serif" font-size="22" font-weight="700">EPUB &amp; Video</text>
-    <text x="148" y="50" fill="#10b981" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="600">9:16 / 16:9</text>
-  </g>
-
-  <!-- Main Visual Area: Branching Story Tree & Audio Stems (Left) -->
-  <g transform="translate(24, 142)">
-    <rect width="372" height="234" rx="12" fill="#200a2e" fill-opacity="0.6" stroke="#701a75" stroke-width="0.8" />
-    <text x="16" y="24" fill="#f5d0fe" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="600">Interactive Multi-Branch Timeline &amp; Lore Graph</text>
-    <text x="16" y="40" fill="#c084fc" font-family="'Inter', sans-serif" font-size="9">Dynamic Entity Triples &middot; Real-time TTS &amp; Ambient VFX</text>
-
-    <!-- Branching Tree Nodes -->
-    <g transform="translate(20, 56)">
-      <!-- Root Chapter -->
-      <rect x="0" y="45" width="80" height="32" rx="6" fill="#581c87" stroke="#c084fc" stroke-width="1" />
-      <text x="40" y="65" fill="#ffffff" font-family="'Space Grotesk', sans-serif" font-size="8.5" font-weight="700" text-anchor="middle">Chapter 1</text>
-
-      <!-- Connecting Lines with Animated Dash Flow -->
-      <path class="anim-flow-line" d="M 80 61 C 110 61, 110 20, 135 20" fill="none" stroke="#ec4899" stroke-width="1.6" />
-      <path class="anim-flow-line" d="M 80 61 C 110 61, 110 61, 135 61" fill="none" stroke="#a855f7" stroke-width="1.6" />
-      <path class="anim-flow-line" d="M 80 61 C 110 61, 110 102, 135 102" fill="none" stroke="#38bdf8" stroke-width="1.6" />
-
-      <!-- Branch 1 (Choice A) -->
-      <rect x="135" y="4" width="90" height="32" rx="6" fill="#701a75" stroke="#f472b6" stroke-width="0.8" />
-      <text x="180" y="24" fill="#fdf2f8" font-family="'Space Grotesk', sans-serif" font-size="8" font-weight="700" text-anchor="middle">Dragon Cavern</text>
-
-      <!-- Branch 2 (Choice B - Active with Pulse Glow) -->
-      <g class="anim-branch">
-        <rect x="135" y="45" width="90" height="32" rx="6" fill="#831843" stroke="#fb7185" stroke-width="1.5" />
-        <text x="180" y="65" fill="#ffffff" font-family="'Space Grotesk', sans-serif" font-size="8" font-weight="700" text-anchor="middle">Crystal Citadel</text>
-      </g>
-
-      <!-- Branch 3 (Choice C) -->
-      <rect x="135" y="86" width="90" height="32" rx="6" fill="#1e1b4b" stroke="#38bdf8" stroke-width="0.8" />
-      <text x="180" y="106" fill="#f0f9ff" font-family="'Space Grotesk', sans-serif" font-size="8" font-weight="700" text-anchor="middle">Shadow Portal</text>
-
-      <!-- Sub-branch from Active Branch -->
-      <path class="anim-flow-line" d="M 225 61 C 245 61, 245 42, 260 42" fill="none" stroke="#fb7185" stroke-width="1.5" />
-      <path class="anim-flow-line" d="M 225 61 C 245 61, 245 80, 260 80" fill="none" stroke="#fb7185" stroke-width="1.5" />
-
-      <circle cx="264" cy="42" r="4.5" fill="#34d399" />
-      <circle cx="264" cy="80" r="4.5" fill="#fbbf24" />
-      <text x="274" y="45" fill="#34d399" font-family="'Space Grotesk', sans-serif" font-size="7.5" font-weight="600">Reel Ready</text>
-      <text x="274" y="83" fill="#fbbf24" font-family="'Space Grotesk', sans-serif" font-size="7.5" font-weight="600">Plot Twist</text>
+    <!-- Subtle grid -->
+    <g stroke="#ffffff" stroke-opacity="0.025" stroke-width="1">
+      <line x1="0" y1="60" x2="800" y2="60"/><line x1="0" y1="120" x2="800" y2="120"/>
+      <line x1="0" y1="180" x2="800" y2="180"/><line x1="0" y1="240" x2="800" y2="240"/>
+      <line x1="0" y1="300" x2="800" y2="300"/><line x1="0" y1="360" x2="800" y2="360"/>
+      <line x1="100" y1="0" x2="100" y2="420"/><line x1="200" y1="0" x2="200" y2="420"/>
+      <line x1="320" y1="0" x2="320" y2="420"/><line x1="440" y1="0" x2="440" y2="420"/>
+      <line x1="560" y1="0" x2="560" y2="420"/><line x1="700" y1="0" x2="700" y2="420"/>
     </g>
 
-    <!-- Animated Audio Waveform -->
-    <g transform="translate(20, 192)">
-      <text x="0" y="10" fill="#d8b4fe" font-family="'Space Grotesk', sans-serif" font-size="8" font-weight="600">TTS Narration &amp; Ambient Drone:</text>
-      <g class="anim-wave">
-        <path d="M 140 8 Q 155 -2, 170 8 T 200 8 T 230 8 T 260 8 T 290 8 T 320 8" fill="none" stroke="url(#cosmic-pink)" stroke-width="2.2" filter="url(#subtle-glow)" />
+    <!-- Orbit rings (with fixed transform-origin) -->
+    <circle class="nv-orbit-wrap" cx="288" cy="195" r="90" fill="none" stroke="#a855f7" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="5 5"/>
+    <circle class="nv-orbit-wrap2" cx="288" cy="195" r="65" fill="none" stroke="#6366f1" stroke-opacity="0.15" stroke-width="1" stroke-dasharray="3 7"/>
+
+    <!-- Light beam from prism -->
+    <g class="nv-beam">
+      <polygon points="288,255 225,395 355,395" fill="url(#nv-ray)" opacity="0.18"/>
+    </g>
+
+    <!-- Floating prism -->
+    <g class="nv-prism-group" filter="url(#nv-glow)">
+      <circle cx="288" cy="110" r="7" fill="#ffffff" filter="url(#nv-softglow)"/>
+      <circle cx="288" cy="110" r="14" fill="#c084fc" opacity="0.45"/>
+      <polygon points="288,118 222,210 288,192" fill="url(#nv-prism-l)"/>
+      <polygon points="288,118 288,192 354,210" fill="url(#nv-prism-r)"/>
+      <polygon points="222,210 288,192 354,210 288,234" fill="url(#nv-prism-b)" opacity="0.9"/>
+      <polygon points="288,118 222,210 288,234 354,210" fill="none" stroke="#f3e8ff" stroke-width="1.5" opacity="0.9"/>
+    </g>
+
+    <!-- Particles -->
+    <circle class="nv-star1" cx="140" cy="80" r="2" fill="#c084fc"/>
+    <circle class="nv-star2" cx="520" cy="55" r="1.8" fill="#818cf8"/>
+    <circle class="nv-star3" cx="660" cy="120" r="2.2" fill="#c084fc"/>
+    <circle class="nv-star4" cx="90" cy="300" r="1.5" fill="#a855f7"/>
+    <circle class="nv-star1" cx="740" cy="200" r="2" fill="#818cf8"/>
+    <circle class="nv-star2" cx="600" cy="350" r="1.5" fill="#c084fc"/>
+    <circle class="nv-star3" cx="190" cy="370" r="1.8" fill="#a855f7"/>
+    <circle class="nv-star4" cx="450" cy="70" r="1.5" fill="#c084fc"/>
+
+    <!-- Title block (right half) -->
+    <text x="536" y="145" text-anchor="middle" font-family="'Plus Jakarta Sans','Inter',-apple-system,sans-serif" font-size="40" font-weight="800" fill="#ffffff" letter-spacing="-0.02em">Novellaio</text>
+    <text x="536" y="178" text-anchor="middle" font-family="Georgia,serif" font-size="12.5" font-weight="600" fill="#c084fc" letter-spacing="0.1em">AI INTERACTIVE STORY STUDIO</text>
+
+    <!-- Divider -->
+    <line x1="380" y1="198" x2="690" y2="198" stroke="url(#nv-gline)" stroke-width="1.5" class="nv-gline-anim"/>
+
+    <!-- Tagline -->
+    <text x="536" y="218" text-anchor="middle" font-family="'Inter',-apple-system,sans-serif" font-size="10.5" fill="#94a3b8">Multi-Modal · Branching CYOA · TTS Narration · MCP</text>
+
+    <!-- Feature pills — 5 pills in 2 rows so they fit -->
+    <!-- Row 1: 3 pills -->
+    <g transform="translate(62,252)">
+      <g class="nv-pill1">
+        <rect width="118" height="26" rx="13" fill="#2e1065" fill-opacity="0.85" stroke="#a855f7" stroke-width="1"/>
+        <circle cx="13" cy="13" r="3.5" fill="#a855f7"/>
+        <text x="24" y="17.5" font-family="sans-serif" font-size="9.5" font-weight="600" fill="#f3e8ff">Gemini 2.5 Pro</text>
+      </g>
+      <g transform="translate(128,0)" class="nv-pill2">
+        <rect width="110" height="26" rx="13" fill="#1e1b4b" fill-opacity="0.85" stroke="#6366f1" stroke-width="1"/>
+        <circle cx="13" cy="13" r="3.5" fill="#818cf8"/>
+        <text x="24" y="17.5" font-family="sans-serif" font-size="9.5" font-weight="600" fill="#e0e7ff">React 19 + TS</text>
+      </g>
+      <g transform="translate(248,0)" class="nv-pill3">
+        <rect width="120" height="26" rx="13" fill="#14283b" fill-opacity="0.85" stroke="#38bdf8" stroke-width="1"/>
+        <circle cx="13" cy="13" r="3.5" fill="#38bdf8"/>
+        <text x="24" y="17.5" font-family="sans-serif" font-size="9.5" font-weight="600" fill="#e0f2fe">MCP 2024-11-05</text>
       </g>
     </g>
-  </g>
-
-  <!-- Right Panel: Studio Publishing & MCP Status -->
-  <g transform="translate(408, 142)">
-    <rect width="208" height="234" rx="12" fill="#200a2e" fill-opacity="0.6" stroke="#701a75" stroke-width="0.8" />
-    <text x="14" y="24" fill="#f5d0fe" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="600">Studio Toolkits</text>
-
-    <!-- Item 1 -->
-    <g transform="translate(12, 40)">
-      <rect width="184" height="42" rx="6" fill="#3b0764" fill-opacity="0.6" stroke="#701a75" stroke-width="0.8" />
-      <circle cx="12" cy="21" r="3.5" fill="#ec4899" />
-      <text x="24" y="18" fill="#f472b6" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700">Client-Side EPUB 3.0</text>
-      <text x="24" y="32" fill="#d8b4fe" font-family="'Inter', sans-serif" font-size="8">Kindle / Apple Books Ready</text>
+    <!-- Row 2: 2 pills -->
+    <g transform="translate(125,286)">
+      <g class="nv-pill4">
+        <rect width="118" height="26" rx="13" fill="#064e3b" fill-opacity="0.85" stroke="#34d399" stroke-width="1"/>
+        <circle cx="13" cy="13" r="3.5" fill="#34d399"/>
+        <text x="24" y="17.5" font-family="sans-serif" font-size="9.5" font-weight="600" fill="#d1fae5">EPUB 3.0 &amp; PDF</text>
+      </g>
+      <g transform="translate(128,0)" class="nv-pill5">
+        <rect width="118" height="26" rx="13" fill="#4c0519" fill-opacity="0.85" stroke="#fb7185" stroke-width="1"/>
+        <circle cx="13" cy="13" r="3.5" fill="#fb7185"/>
+        <text x="24" y="17.5" font-family="sans-serif" font-size="9.5" font-weight="600" fill="#ffe4e6">Social Reels</text>
+      </g>
     </g>
 
-    <!-- Item 2 -->
-    <g transform="translate(12, 88)">
-      <rect width="184" height="42" rx="6" fill="#3b0764" fill-opacity="0.6" stroke="#701a75" stroke-width="0.8" />
-      <circle cx="12" cy="21" r="3.5" fill="#38bdf8" />
-      <text x="24" y="18" fill="#38bdf8" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700">9:16 Social Reel Studio</text>
-      <text x="24" y="32" fill="#d8b4fe" font-family="'Inter', sans-serif" font-size="8">Karaoke Word Highlighting</text>
-    </g>
-
-    <!-- Item 3 -->
-    <g transform="translate(12, 136)">
-      <rect width="184" height="42" rx="6" fill="#3b0764" fill-opacity="0.6" stroke="#701a75" stroke-width="0.8" />
-      <circle cx="12" cy="21" r="3.5" fill="#a855f7" />
-      <text x="24" y="18" fill="#f0abfc" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700">MCP Agent JSON-RPC</text>
-      <text x="24" y="32" fill="#d8b4fe" font-family="'Inter', sans-serif" font-size="8">Claude &amp; Cursor IDE Sync</text>
-    </g>
-
-    <!-- Item 4 -->
-    <g transform="translate(12, 184)">
-      <rect width="184" height="38" rx="6" fill="#3b0764" fill-opacity="0.3" stroke="#701a75" stroke-width="0.8" />
-      <circle cx="12" cy="19" r="3.5" fill="#34d399" />
-      <text x="24" y="16" fill="#34d399" font-family="'Space Grotesk', sans-serif" font-size="8.5" font-weight="700">OffscreenCanvas Worker PDF</text>
-      <text x="24" y="28" fill="#c084fc" font-family="'Inter', sans-serif" font-size="7.5">6 Designer Themes &middot; 0 Token Cost</text>
+    <!-- Right column: Tech details -->
+    <text x="536" y="260" text-anchor="middle" font-family="'Inter',sans-serif" font-size="9" fill="#64748b" letter-spacing="0.5">TECH STACK</text>
+    <g transform="translate(398,270)">
+      <rect width="276" height="120" rx="10" fill="#1e1035" fill-opacity="0.55" stroke="#4c1d95" stroke-width="0.8"/>
+      <text x="14" y="22" font-family="'Space Grotesk',sans-serif" font-size="9" font-weight="700" fill="#c084fc">Zero-token Publishing Pipeline</text>
+      <text x="14" y="38" font-family="'Inter',sans-serif" font-size="8.5" fill="#94a3b8">EPUB 3.0 eBooks · Worker OffscreenCanvas PDF</text>
+      <text x="14" y="54" font-family="'Inter',sans-serif" font-size="8.5" fill="#94a3b8">9:16 / 16:9 Social Reels · Karaoke Subtitles</text>
+      <text x="14" y="72" font-family="'Space Grotesk',sans-serif" font-size="9" font-weight="700" fill="#818cf8">MCP Agent Engine</text>
+      <text x="14" y="88" font-family="'Inter',sans-serif" font-size="8.5" fill="#94a3b8">JSON-RPC 2.0 · Claude Desktop · Cursor IDE</text>
+      <text x="14" y="104" font-family="'Inter',sans-serif" font-size="8.5" fill="#94a3b8">15 Art Styles · Multi-Lingual TTS Narration</text>
     </g>
   </g>
 </svg>

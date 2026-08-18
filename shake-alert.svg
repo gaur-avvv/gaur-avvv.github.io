@@ -1,153 +1,158 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="100%" height="100%" overflow="hidden">
   <defs>
-    <!-- Gradients -->
-    <linearGradient id="bg-grad-shake" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1f0a0a" />
-      <stop offset="50%" stop-color="#130404" />
-      <stop offset="100%" stop-color="#080101" />
+    <linearGradient id="sk-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a0404"/><stop offset="55%" stop-color="#0e0202"/><stop offset="100%" stop-color="#080101"/>
     </linearGradient>
-    <linearGradient id="red-laser" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ef4444" />
-      <stop offset="50%" stop-color="#f97316" />
-      <stop offset="100%" stop-color="#eab308" />
+    <linearGradient id="sk-laser" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="50%" stop-color="#f97316"/>
+      <stop offset="100%" stop-color="#eab308"/>
     </linearGradient>
-    <pattern id="seismic-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#7f1d1d" stroke-width="0.5" stroke-opacity="0.35" />
+    <radialGradient id="sk-aura" cx="42%" cy="50%" r="55%">
+      <stop offset="0%" stop-color="#ef4444" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#ef4444" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="sk-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#7f1d1d" stroke-width="0.45" stroke-opacity="0.4"/>
     </pattern>
-    <filter id="seismic-glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    <filter id="sk-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="b1"/>
+      <feGaussianBlur stdDeviation="16" result="b2"/>
+      <feMerge><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-
+    <filter id="sk-soft" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="3" result="b"/>
+      <feComposite in="SourceGraphic" in2="b" operator="over"/>
+    </filter>
+    <clipPath id="sk-clip"><rect width="800" height="420"/></clipPath>
     <style>
-      @keyframes seismic-sweep {
-        0% { stroke-dashoffset: 80; }
-        100% { stroke-dashoffset: 0; }
+      @keyframes sk-seismic{
+        0%{stroke-dashoffset:0} 100%{stroke-dashoffset:-160}
       }
-      @keyframes arrival-pulse {
-        0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px #ef4444); }
-        50% { transform: scale(1.08); filter: drop-shadow(0 0 12px #ef4444); }
+      @keyframes sk-shock{
+        0%{r:8;opacity:0.9;stroke-width:2} 100%{r:50;opacity:0;stroke-width:0.5}
       }
-      @keyframes radar-ripple-red {
-        0% { r: 3px; opacity: 1; }
-        75% { r: 9px; opacity: 0; }
-        100% { r: 3px; opacity: 0; }
+      @keyframes sk-shock2{
+        0%{r:5;opacity:0.7;stroke-width:2} 100%{r:40;opacity:0;stroke-width:0.5}
       }
-      .anim-seismic { stroke-dasharray: 10, 4; animation: seismic-sweep 2s linear infinite; }
-      .anim-arrival { animation: arrival-pulse 1.8s ease-in-out infinite; }
-      .anim-ping-red { animation: radar-ripple-red 1.8s cubic-bezier(0, 0.2, 0.8, 1) infinite; }
+      @keyframes sk-scanline{
+        0%{transform:translateY(0);opacity:0.04}
+        50%{opacity:0.07}
+        100%{transform:translateY(420px);opacity:0}
+      }
+      @keyframes sk-fade{from{opacity:0}to{opacity:1}}
+      @keyframes sk-blink{0%,100%{opacity:1}45%,55%{opacity:0.1}}
+      .sk-wave1{stroke-dasharray:8,5;animation:sk-seismic 2.5s linear infinite}
+      .sk-wave2{stroke-dasharray:5,7;animation:sk-seismic 3.5s 0.6s linear infinite}
+      .sk-shock1{animation:sk-shock 2.2s ease-out infinite}
+      .sk-shock2{animation:sk-shock 2.2s 0.7s ease-out infinite}
+      .sk-shock3{animation:sk-shock2 2.2s 1.4s ease-out infinite}
+      .sk-scan{animation:sk-scanline 7s linear infinite}
+      .sk-m1{animation:sk-fade 0.5s 0.1s both}
+      .sk-m2{animation:sk-fade 0.5s 0.3s both}
+      .sk-m3{animation:sk-fade 0.5s 0.5s both}
+      .sk-s1{animation:sk-fade 0.4s 0.2s both}
+      .sk-s2{animation:sk-fade 0.4s 0.45s both}
+      .sk-s3{animation:sk-fade 0.4s 0.7s both}
+      .sk-s4{animation:sk-fade 0.4s 0.95s both}
+      .sk-blink{animation:sk-blink 1.4s ease-in-out infinite}
     </style>
   </defs>
 
-  <!-- Background Base -->
-  <rect width="640" height="400" rx="16" fill="url(#bg-grad-shake)" />
-  <rect width="640" height="400" rx="16" fill="url(#seismic-grid)" />
-  <rect width="640" height="400" rx="16" fill="none" stroke="#991b1b" stroke-width="1.2" stroke-opacity="0.5" />
+  <g clip-path="url(#sk-clip)">
+    <rect width="800" height="420" fill="url(#sk-bg)"/>
+    <rect width="800" height="420" fill="url(#sk-grid)"/>
+    <rect width="800" height="420" fill="url(#sk-aura)"/>
+    <rect width="800" height="420" fill="none" stroke="#991b1b" stroke-width="1" stroke-opacity="0.5"/>
+    <rect x="0" y="-4" width="800" height="3" fill="#ef4444" class="sk-scan"/>
 
-  <!-- Window Header Bar -->
-  <rect x="0" y="0" width="640" height="42" rx="16" fill="#2d0b0b" fill-opacity="0.8" />
-  <line x1="0" y1="42" x2="640" y2="42" stroke="#991b1b" stroke-width="1" stroke-opacity="0.5" />
-  <circle cx="24" cy="21" r="5" fill="#ef4444" opacity="0.85" />
-  <circle cx="40" cy="21" r="5" fill="#f59e0b" opacity="0.85" />
-  <circle cx="56" cy="21" r="5" fill="#10b981" opacity="0.85" />
+    <!-- Header -->
+    <rect x="0" y="0" width="800" height="44" rx="12" fill="#2d0b0b" fill-opacity="0.85"/>
+    <line x1="0" y1="44" x2="800" y2="44" stroke="#991b1b" stroke-width="1" stroke-opacity="0.6"/>
+    <circle cx="22" cy="22" r="5" fill="#ef4444" opacity="0.85"/>
+    <circle cx="38" cy="22" r="5" fill="#f59e0b" opacity="0.85"/>
+    <circle cx="54" cy="22" r="5" fill="#10b981" opacity="0.85"/>
+    <text x="72" y="26" fill="#fca5a5" font-family="sans-serif" font-size="11" font-weight="600" letter-spacing="0.8">SHAKEALERT  ·  REAL-TIME SEISMIC TELEMETRY</text>
+    <rect x="646" y="14" width="120" height="18" rx="9" fill="#ef4444" fill-opacity="0.2" stroke="#f87171" stroke-width="0.8"/>
+    <circle cx="658" cy="23" r="3" fill="#ef4444" class="sk-blink"/>
+    <text x="668" y="26" fill="#fee2e2" font-family="sans-serif" font-size="9" font-weight="600">CDMM RESEARCH</text>
 
-  <text x="80" y="25" fill="#fca5a5" font-family="'Space Grotesk', -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1">SHAKEALERT // REAL-TIME SEISMIC TELEMETRY PLATFORM</text>
-  
-  <g transform="translate(510, 12)">
-    <rect width="108" height="18" rx="9" fill="#ef4444" fill-opacity="0.2" stroke="#f87171" stroke-width="0.8" />
-    <circle cx="12" cy="9" r="3" fill="#ef4444" />
-    <circle class="anim-ping-red" cx="12" cy="9" r="3" fill="none" stroke="#ef4444" stroke-width="1.2" />
-    <text x="22" y="12" fill="#fee2e2" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="600">CDMM RESEARCH</text>
-  </g>
-
-  <!-- Metric Pill 1: Trigger Accuracy -->
-  <g transform="translate(24, 60)">
-    <rect width="180" height="68" rx="10" fill="#450a0a" fill-opacity="0.4" stroke="#991b1b" stroke-width="0.8" />
-    <text x="14" y="24" fill="#fca5a5" font-family="'Inter', sans-serif" font-size="9" font-weight="600" text-transform="uppercase" letter-spacing="0.8">Classification Boost</text>
-    <text x="14" y="52" fill="#ef4444" font-family="'Space Grotesk', sans-serif" font-size="22" font-weight="700">+25%</text>
-    <text x="100" y="50" fill="#f87171" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="600">Trigger Acc</text>
-  </g>
-
-  <!-- Metric Pill 2: Ingestion Feeds -->
-  <g transform="translate(216, 60)">
-    <rect width="180" height="68" rx="10" fill="#450a0a" fill-opacity="0.4" stroke="#991b1b" stroke-width="0.8" />
-    <text x="14" y="24" fill="#fca5a5" font-family="'Inter', sans-serif" font-size="9" font-weight="600" text-transform="uppercase" letter-spacing="0.8">Data Feeds</text>
-    <text x="14" y="52" fill="#38bdf8" font-family="'Space Grotesk', sans-serif" font-size="22" font-weight="700">5+ Async</text>
-    <text x="115" y="50" fill="#0284c7" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="600">Firestore</text>
-  </g>
-
-  <!-- Metric Pill 3: Dispatch SLA -->
-  <g transform="translate(408, 60)">
-    <rect width="208" height="68" rx="10" fill="#450a0a" fill-opacity="0.4" stroke="#991b1b" stroke-width="0.8" />
-    <text x="14" y="24" fill="#fca5a5" font-family="'Inter', sans-serif" font-size="9" font-weight="600" text-transform="uppercase" letter-spacing="0.8">Alert Dispatch</text>
-    <text x="14" y="52" fill="#fbbf24" font-family="'Space Grotesk', sans-serif" font-size="22" font-weight="700">&lt;1.0s</text>
-    <text x="96" y="50" fill="#f59e0b" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="600">Azure Maps GIS</text>
-  </g>
-
-  <!-- Main Visual Area: Seismic Waveform Seismograph (Left) -->
-  <g transform="translate(24, 142)">
-    <rect width="372" height="234" rx="12" fill="#2d0b0b" fill-opacity="0.5" stroke="#991b1b" stroke-width="0.8" />
-    <text x="16" y="24" fill="#fee2e2" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="600">P-Wave &amp; S-Wave Seismograph Waveform</text>
-    <text x="16" y="40" fill="#fca5a5" font-family="'Inter', sans-serif" font-size="9">Automated Preprocessing &middot; False Alarm Mitigation</text>
-
-    <!-- Seismograph Oscilloscope Lines with Glow & Animated Sweep -->
-    <path d="M 16 130 L 70 130 L 80 120 L 90 140 L 100 115 L 110 145 L 120 128 L 130 132 L 170 130 L 180 80 L 190 180 L 200 60 L 210 195 L 220 75 L 230 175 L 240 95 L 250 155 L 260 115 L 270 140 L 356 130" fill="none" stroke="url(#red-laser)" stroke-width="2.5" filter="url(#seismic-glow)" />
-    <path class="anim-seismic" d="M 16 130 L 70 130 L 80 120 L 90 140 L 100 115 L 110 145 L 120 128 L 130 132 L 170 130 L 180 80 L 190 180 L 200 60 L 210 195 L 220 75 L 230 175 L 240 95 L 250 155 L 260 115 L 270 140 L 356 130" fill="none" stroke="#f87171" stroke-width="2" />
-
-    <!-- Wave Arrival Badges (Pulsing) -->
-    <g class="anim-arrival" transform="translate(85, 80)">
-      <rect width="45" height="18" rx="4" fill="#f59e0b" />
-      <text x="22" y="12" fill="#000000" font-family="'Space Grotesk', sans-serif" font-size="8" font-weight="700" text-anchor="middle">P-WAVE</text>
+    <!-- Metric pills -->
+    <g class="sk-m1">
+      <rect x="20" y="56" width="192" height="64" rx="10" fill="#450a0a" fill-opacity="0.45" stroke="#991b1b" stroke-width="0.8"/>
+      <text x="34" y="76" fill="#fca5a5" font-family="sans-serif" font-size="9" font-weight="600" letter-spacing="0.8">CLASSIFICATION BOOST</text>
+      <text x="34" y="104" fill="#ef4444" font-family="sans-serif" font-size="22" font-weight="700">+25%</text>
+      <text x="134" y="102" fill="#f87171" font-family="sans-serif" font-size="10" font-weight="600">Trigger Acc</text>
+    </g>
+    <g class="sk-m2">
+      <rect x="224" y="56" width="192" height="64" rx="10" fill="#450a0a" fill-opacity="0.45" stroke="#991b1b" stroke-width="0.8"/>
+      <text x="238" y="76" fill="#fca5a5" font-family="sans-serif" font-size="9" font-weight="600" letter-spacing="0.8">ASYNC DATA FEEDS</text>
+      <text x="238" y="104" fill="#38bdf8" font-family="sans-serif" font-size="22" font-weight="700">5+ Live</text>
+      <text x="340" y="102" fill="#0284c7" font-family="sans-serif" font-size="10" font-weight="600">Firestore</text>
+    </g>
+    <g class="sk-m3">
+      <rect x="428" y="56" width="192" height="64" rx="10" fill="#450a0a" fill-opacity="0.45" stroke="#991b1b" stroke-width="0.8"/>
+      <text x="442" y="76" fill="#fca5a5" font-family="sans-serif" font-size="9" font-weight="600" letter-spacing="0.8">ALERT DISPATCH</text>
+      <text x="442" y="104" fill="#fbbf24" font-family="sans-serif" font-size="22" font-weight="700">&lt;1.0s</text>
+      <text x="524" y="102" fill="#f59e0b" font-family="sans-serif" font-size="10" font-weight="600">Azure Maps</text>
     </g>
 
-    <g class="anim-arrival" transform="translate(185, 36)">
-      <rect width="48" height="18" rx="4" fill="#ef4444" />
-      <text x="24" y="12" fill="#ffffff" font-family="'Space Grotesk', sans-serif" font-size="8" font-weight="700" text-anchor="middle">S-ARRIVAL</text>
+    <!-- Left panel: Seismograph (absolute) -->
+    <rect x="20" y="132" width="462" height="274" rx="12" fill="#2d0b0b" fill-opacity="0.55" stroke="#991b1b" stroke-width="0.8"/>
+    <text x="36" y="154" fill="#fee2e2" font-family="sans-serif" font-size="11" font-weight="600">P-Wave &amp; S-Wave Seismograph</text>
+    <text x="36" y="170" fill="#fca5a5" font-family="sans-serif" font-size="9">Pandas Signal Anomaly · False Alarm Mitigation</text>
+
+    <!-- Waveforms -->
+    <path class="sk-wave1" d="M 36 255 L 88 255 L 98 242 L 110 268 L 122 228 L 134 270 L 146 250 L 158 255 L 196 253 L 210 196 L 222 305 L 232 168 L 244 315 L 256 190 L 268 298 L 280 215 L 292 273 L 306 233 L 320 256 L 460 253" fill="none" stroke="url(#sk-laser)" stroke-width="2.8" filter="url(#sk-soft)"/>
+    <path d="M 36 255 L 88 255 L 98 242 L 110 268 L 122 228 L 134 270 L 146 250 L 158 255 L 196 253 L 210 196 L 222 305 L 232 168 L 244 315 L 256 190 L 268 298 L 280 215 L 292 273 L 306 233 L 320 256 L 460 253" fill="none" stroke="#f87171" stroke-width="2"/>
+    <path class="sk-wave2" d="M 36 280 L 96 282 L 116 268 L 146 288 L 176 270 L 216 262 L 256 278 L 296 258 L 346 272 L 396 264 L 460 270" fill="none" stroke="#f59e0b" stroke-width="1.6" stroke-opacity="0.6"/>
+
+    <!-- Wave badges -->
+    <rect x="96" y="205" width="52" height="18" rx="4" fill="#f59e0b"/>
+    <text x="122" y="217" fill="#000" font-family="sans-serif" font-size="8" font-weight="700" text-anchor="middle">P-WAVE</text>
+
+    <rect x="214" y="152" width="58" height="18" rx="4" fill="#ef4444"/>
+    <text x="243" y="164" fill="#fff" font-family="sans-serif" font-size="8" font-weight="700" text-anchor="middle">S-ARRIVAL</text>
+
+    <!-- Shockwave at S-arrival point (232, 253) -->
+    <circle class="sk-shock1" cx="232" cy="253" r="8" fill="none" stroke="#ef4444" stroke-opacity="0.7"/>
+    <circle class="sk-shock2" cx="232" cy="253" r="5" fill="none" stroke="#f97316" stroke-opacity="0.6"/>
+    <circle class="sk-shock3" cx="232" cy="253" r="5" fill="none" stroke="#eab308" stroke-opacity="0.5"/>
+    <circle cx="232" cy="253" r="5" fill="#ef4444" filter="url(#sk-glow)"/>
+    <circle cx="232" cy="253" r="3" fill="#fff"/>
+
+    <!-- Coordinate readout -->
+    <rect x="36" y="340" width="428" height="40" rx="6" fill="#450a0a" stroke="#7f1d1d" stroke-width="0.8"/>
+    <text x="48" y="357" fill="#fca5a5" font-family="sans-serif" font-size="9" font-weight="600">Epicenter: 12.9165° N, 79.1325° E · Mag: 4.2 · Depth: 18.4km</text>
+    <text x="48" y="372" fill="#f87171" font-family="sans-serif" font-size="8">Telemetry: ACTIVE · NDMA Network Sync · Sub-second dispatch</text>
+
+    <!-- Right panel: Telemetry cards (absolute) -->
+    <rect x="494" y="132" width="286" height="274" rx="12" fill="#2d0b0b" fill-opacity="0.55" stroke="#991b1b" stroke-width="0.8"/>
+    <text x="510" y="154" fill="#fee2e2" font-family="sans-serif" font-size="11" font-weight="600">Geospatial Telemetry</text>
+
+    <g class="sk-s1">
+      <rect x="506" y="164" width="262" height="48" rx="6" fill="#450a0a" fill-opacity="0.65" stroke="#991b1b" stroke-width="0.8"/>
+      <circle cx="520" cy="188" r="4" fill="#ef4444" class="sk-blink"/>
+      <text x="534" y="183" fill="#f87171" font-family="sans-serif" font-size="9.5" font-weight="700">Async Telemetry Ingestion</text>
+      <text x="534" y="200" fill="#fca5a5" font-family="sans-serif" font-size="8">5+ live data feeds pipeline</text>
     </g>
-
-    <!-- Sensor coordinates readout -->
-    <g transform="translate(16, 185)">
-      <rect width="340" height="34" rx="6" fill="#450a0a" stroke="#7f1d1d" stroke-width="0.8" />
-      <text x="12" y="16" fill="#fca5a5" font-family="'Space Grotesk', sans-serif" font-size="8.5" font-weight="600">Epicenter Coordinate Stream: 12.9165° N, 79.1325° E</text>
-      <text x="12" y="27" fill="#f87171" font-family="'Inter', sans-serif" font-size="7.5">Telemetry Status: Active &middot; NDMA Network Synchronized</text>
+    <g class="sk-s2">
+      <rect x="506" y="220" width="262" height="48" rx="6" fill="#450a0a" fill-opacity="0.55" stroke="#991b1b" stroke-width="0.8"/>
+      <circle cx="520" cy="244" r="4" fill="#f59e0b"/>
+      <text x="534" y="239" fill="#fbbf24" font-family="sans-serif" font-size="9.5" font-weight="700">Azure Maps GIS Dispatch</text>
+      <text x="534" y="256" fill="#fca5a5" font-family="sans-serif" font-size="8">Real-time zone geo-fence alerts</text>
     </g>
-  </g>
-
-  <!-- Right Panel: Geospatial Pipeline Telemetry -->
-  <g transform="translate(408, 142)">
-    <rect width="208" height="234" rx="12" fill="#2d0b0b" fill-opacity="0.5" stroke="#991b1b" stroke-width="0.8" />
-    <text x="14" y="24" fill="#fee2e2" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="600">Geospatial Telemetry</text>
-
-    <!-- Item 1 -->
-    <g transform="translate(12, 40)">
-      <rect width="184" height="42" rx="6" fill="#450a0a" fill-opacity="0.6" stroke="#991b1b" stroke-width="0.8" />
-      <circle cx="12" cy="21" r="3.5" fill="#ef4444" />
-      <text x="24" y="18" fill="#f87171" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700">Async Telemetry Ingestion</text>
-      <text x="24" y="32" fill="#fca5a5" font-family="'Inter', sans-serif" font-size="8">5+ Data Feeds Pipeline</text>
+    <g class="sk-s3">
+      <rect x="506" y="276" width="262" height="48" rx="6" fill="#450a0a" fill-opacity="0.55" stroke="#991b1b" stroke-width="0.8"/>
+      <circle cx="520" cy="300" r="4" fill="#34d399"/>
+      <text x="534" y="295" fill="#34d399" font-family="sans-serif" font-size="9.5" font-weight="700">Firebase Firestore Stream</text>
+      <text x="534" y="312" fill="#fca5a5" font-family="sans-serif" font-size="8">Low-latency sensor socket</text>
     </g>
-
-    <!-- Item 2 -->
-    <g transform="translate(12, 88)">
-      <rect width="184" height="42" rx="6" fill="#450a0a" fill-opacity="0.6" stroke="#991b1b" stroke-width="0.8" />
-      <circle cx="12" cy="21" r="3.5" fill="#f59e0b" />
-      <text x="24" y="18" fill="#fbbf24" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700">Azure Maps Dispatch</text>
-      <text x="24" y="32" fill="#fca5a5" font-family="'Inter', sans-serif" font-size="8">Real-time zone geo-fence</text>
-    </g>
-
-    <!-- Item 3 -->
-    <g transform="translate(12, 136)">
-      <rect width="184" height="42" rx="6" fill="#450a0a" fill-opacity="0.6" stroke="#991b1b" stroke-width="0.8" />
-      <circle cx="12" cy="21" r="3.5" fill="#34d399" />
-      <text x="24" y="18" fill="#34d399" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700">Firebase Firestore Stream</text>
-      <text x="24" y="32" fill="#fca5a5" font-family="'Inter', sans-serif" font-size="8">Low-latency sensor socket</text>
-    </g>
-
-    <!-- Item 4 -->
-    <g transform="translate(12, 184)">
-      <rect width="184" height="38" rx="6" fill="#450a0a" fill-opacity="0.3" stroke="#991b1b" stroke-width="0.8" />
-      <circle cx="12" cy="19" r="3.5" fill="#38bdf8" />
-      <text x="24" y="16" fill="#38bdf8" font-family="'Space Grotesk', sans-serif" font-size="8.5" font-weight="700">Pandas Signal Anomaly</text>
-      <text x="24" y="28" fill="#fca5a5" font-family="'Inter', sans-serif" font-size="7.5">False Alarm Mitigation: OK</text>
+    <g class="sk-s4">
+      <rect x="506" y="332" width="262" height="48" rx="6" fill="#450a0a" fill-opacity="0.3" stroke="#991b1b" stroke-width="0.8"/>
+      <circle cx="520" cy="356" r="4" fill="#38bdf8" class="sk-blink"/>
+      <text x="534" y="351" fill="#38bdf8" font-family="sans-serif" font-size="9" font-weight="700">Pandas Signal Anomaly</text>
+      <text x="534" y="368" fill="#fca5a5" font-family="sans-serif" font-size="8">False alarm mitigation: OK</text>
     </g>
   </g>
 </svg>

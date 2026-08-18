@@ -1,169 +1,158 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="100%" height="100%">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="100%" height="100%" overflow="hidden">
   <defs>
-    <!-- Gradients -->
-    <linearGradient id="bg-grad-aegis" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0b0f19" />
-      <stop offset="50%" stop-color="#070a12" />
-      <stop offset="100%" stop-color="#030508" />
+    <linearGradient id="ag-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#04080f"/>
+      <stop offset="55%" stop-color="#070d1a"/>
+      <stop offset="100%" stop-color="#030508"/>
     </linearGradient>
-    <linearGradient id="cyan-glow" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#06b6d4" />
-      <stop offset="100%" stop-color="#3b82f6" />
+    <linearGradient id="ag-cyan" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4"/><stop offset="100%" stop-color="#3b82f6"/>
     </linearGradient>
-    <linearGradient id="purple-glow" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#a855f7" />
-      <stop offset="100%" stop-color="#6366f1" />
+    <linearGradient id="ag-purple" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#a855f7"/><stop offset="100%" stop-color="#6366f1"/>
     </linearGradient>
-    <pattern id="soc-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1e293b" stroke-width="0.5" stroke-opacity="0.4" />
+    <radialGradient id="ag-aura" cx="60%" cy="45%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="ag-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1e293b" stroke-width="0.5" stroke-opacity="0.5"/>
     </pattern>
-    <filter id="glow-blur" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="5" result="blur" />
-      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    <filter id="ag-glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="6" result="b1"/>
+      <feGaussianBlur stdDeviation="14" result="b2"/>
+      <feMerge><feMergeNode in="b2"/><feMergeNode in="b1"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-
+    <filter id="ag-soft" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feComposite in="SourceGraphic" in2="b" operator="over"/>
+    </filter>
+    <clipPath id="ag-clip"><rect width="800" height="420"/></clipPath>
     <style>
-      @keyframes alert-flash {
-        0%, 100% { transform: scale(1); filter: drop-shadow(0 0 4px #ef4444); }
-        50% { transform: scale(1.06); filter: drop-shadow(0 0 14px #ef4444); }
+      @keyframes ag-wave {
+        0%{stroke-dashoffset:0} 100%{stroke-dashoffset:-120}
       }
-      @keyframes telemetry-drift {
-        0% { stroke-dashoffset: 60; }
-        100% { stroke-dashoffset: 0; }
+      @keyframes ag-anomaly-blink {
+        0%,80%,100%{opacity:1} 90%{opacity:0.2}
       }
-      @keyframes node-breathe {
-        0%, 100% { transform: translate(0, 0); }
-        50% { transform: translate(2px, -3px); }
+      @keyframes ag-node-pulse {
+        0%,100%{opacity:0.6} 50%{opacity:1}
       }
-      @keyframes live-ping {
-        0% { r: 3px; opacity: 1; }
-        75% { r: 7px; opacity: 0; }
-        100% { r: 3px; opacity: 0; }
+      @keyframes ag-fade-in {
+        from{opacity:0} to{opacity:1}
       }
-      .anim-alert { transform-origin: 260px 80px; animation: alert-flash 1.8s ease-in-out infinite; }
-      .anim-telemetry { stroke-dasharray: 8, 4; animation: telemetry-drift 3s linear infinite; }
-      .anim-gnn-nodes { animation: node-breathe 4s ease-in-out infinite; }
-      .anim-ping { animation: live-ping 1.8s cubic-bezier(0, 0.2, 0.8, 1) infinite; }
+      @keyframes ag-scanline {
+        0%{transform:translateY(0);opacity:0.04}
+        50%{opacity:0.07}
+        100%{transform:translateY(420px);opacity:0}
+      }
+      .ag-wave1{stroke-dasharray:8,4;animation:ag-wave 3s linear infinite}
+      .ag-wave2{stroke-dasharray:5,6;animation:ag-wave 4s 0.8s linear infinite}
+      .ag-anomaly{animation:ag-anomaly-blink 2s ease-in-out infinite}
+      .ag-node1{animation:ag-node-pulse 2.2s ease-in-out infinite}
+      .ag-node2{animation:ag-node-pulse 2.2s 0.4s ease-in-out infinite}
+      .ag-node3{animation:ag-node-pulse 2.2s 0.8s ease-in-out infinite}
+      .ag-node4{animation:ag-node-pulse 2.2s 1.2s ease-in-out infinite}
+      .ag-m1{animation:ag-fade-in 0.5s 0.1s both}
+      .ag-m2{animation:ag-fade-in 0.5s 0.3s both}
+      .ag-m3{animation:ag-fade-in 0.5s 0.5s both}
+      .ag-e1{animation:ag-fade-in 0.5s 0.2s both}
+      .ag-e2{animation:ag-fade-in 0.5s 0.5s both}
+      .ag-e3{animation:ag-fade-in 0.5s 0.8s both}
+      .ag-e4{animation:ag-fade-in 0.5s 1.1s both}
+      .ag-scan{animation:ag-scanline 8s linear infinite}
     </style>
   </defs>
 
-  <!-- Background Base -->
-  <rect width="640" height="400" rx="16" fill="url(#bg-grad-aegis)" />
-  <rect width="640" height="400" rx="16" fill="url(#soc-grid)" />
-  <rect width="640" height="400" rx="16" fill="none" stroke="#334155" stroke-width="1.2" stroke-opacity="0.6" />
+  <g clip-path="url(#ag-clip)">
+    <rect width="800" height="420" fill="url(#ag-bg)"/>
+    <rect width="800" height="420" fill="url(#ag-grid)"/>
+    <rect width="800" height="420" fill="url(#ag-aura)"/>
+    <rect width="800" height="420" fill="none" stroke="#334155" stroke-width="1" stroke-opacity="0.4"/>
+    <rect x="0" y="-4" width="800" height="3" fill="#06b6d4" class="ag-scan"/>
 
-  <!-- SOC Window Header Bar -->
-  <rect x="0" y="0" width="640" height="42" rx="16" fill="#0f172a" fill-opacity="0.8" />
-  <line x1="0" y1="42" x2="640" y2="42" stroke="#334155" stroke-width="1" stroke-opacity="0.5" />
-  <circle cx="24" cy="21" r="5" fill="#ef4444" opacity="0.85" />
-  <circle cx="40" cy="21" r="5" fill="#f59e0b" opacity="0.85" />
-  <circle cx="56" cy="21" r="5" fill="#10b981" opacity="0.85" />
+    <!-- Header -->
+    <rect x="0" y="0" width="800" height="44" rx="12" fill="#0f172a" fill-opacity="0.85"/>
+    <line x1="0" y1="44" x2="800" y2="44" stroke="#334155" stroke-width="1" stroke-opacity="0.6"/>
+    <circle cx="22" cy="22" r="5" fill="#ef4444" opacity="0.85"/>
+    <circle cx="38" cy="22" r="5" fill="#f59e0b" opacity="0.85"/>
+    <circle cx="54" cy="22" r="5" fill="#10b981" opacity="0.85"/>
+    <text x="72" y="26" fill="#94a3b8" font-family="sans-serif" font-size="11" font-weight="600" letter-spacing="0.8">AEGIS.AI  ·  BEHAVIORAL THREAT MONITOR</text>
+    <rect x="662" y="14" width="110" height="18" rx="9" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-width="0.8"/>
+    <circle cx="672" cy="23" r="3" fill="#10b981"/>
+    <text x="682" y="26" fill="#34d399" font-family="sans-serif" font-size="9" font-weight="600">LIVE SOC P95</text>
 
-  <text x="80" y="25" fill="#94a3b8" font-family="'Space Grotesk', -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1">AEGIS.AI // BEHAVIORAL THREAT MONITOR</text>
-  
-  <g transform="translate(520, 12)">
-    <rect width="98" height="18" rx="9" fill="#10b981" fill-opacity="0.15" stroke="#10b981" stroke-width="0.8" />
-    <circle cx="10" cy="9" r="3" fill="#10b981" />
-    <circle class="anim-ping" cx="10" cy="9" r="3" fill="none" stroke="#10b981" stroke-width="1.2" />
-    <text x="20" y="12" fill="#34d399" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="600">LIVE SOC P95</text>
-  </g>
-
-  <!-- Metric Pill 1: P95 Latency -->
-  <g transform="translate(24, 60)">
-    <rect width="180" height="68" rx="10" fill="#1e293b" fill-opacity="0.5" stroke="#334155" stroke-width="0.8" />
-    <text x="14" y="24" fill="#64748b" font-family="'Inter', sans-serif" font-size="9" font-weight="600" text-transform="uppercase" letter-spacing="0.8">Inference Latency</text>
-    <text x="14" y="52" fill="#38bdf8" font-family="'Space Grotesk', sans-serif" font-size="22" font-weight="700">24.5ms</text>
-    <text x="106" y="50" fill="#0284c7" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="600">&lt; 100ms P95</text>
-  </g>
-
-  <!-- Metric Pill 2: Accuracy & PR-AUC -->
-  <g transform="translate(216, 60)">
-    <rect width="180" height="68" rx="10" fill="#1e293b" fill-opacity="0.5" stroke="#334155" stroke-width="0.8" />
-    <text x="14" y="24" fill="#64748b" font-family="'Inter', sans-serif" font-size="9" font-weight="600" text-transform="uppercase" letter-spacing="0.8">Classifier PR-AUC</text>
-    <text x="14" y="52" fill="#a855f7" font-family="'Space Grotesk', sans-serif" font-size="22" font-weight="700">91.8%</text>
-    <text x="100" y="50" fill="#c084fc" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="600">94.7% ACC</text>
-  </g>
-
-  <!-- Metric Pill 3: Availability -->
-  <g transform="translate(408, 60)">
-    <rect width="208" height="68" rx="10" fill="#1e293b" fill-opacity="0.5" stroke="#334155" stroke-width="0.8" />
-    <text x="14" y="24" fill="#64748b" font-family="'Inter', sans-serif" font-size="9" font-weight="600" text-transform="uppercase" letter-spacing="0.8">4-Tier Fallback SLA</text>
-    <text x="14" y="52" fill="#34d399" font-family="'Space Grotesk', sans-serif" font-size="22" font-weight="700">99.9%</text>
-    <text x="100" y="50" fill="#059669" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="600">FastAPI + Redis</text>
-  </g>
-
-  <!-- Main Visual Area: GNN Node Mesh & Waveform (Left) -->
-  <g transform="translate(24, 142)">
-    <rect width="372" height="234" rx="12" fill="#0f172a" fill-opacity="0.65" stroke="#334155" stroke-width="0.8" />
-    
-    <text x="16" y="24" fill="#cbd5e1" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="600">PyTorch LSTM + GNN Real-Time Telemetry</text>
-    <text x="16" y="40" fill="#64748b" font-family="'Inter', sans-serif" font-size="9">5-Fold TimeSeries Split Validation</text>
-
-    <!-- Graph / Waveform visual lines -->
-    <path d="M 16 140 Q 60 110, 100 135 T 180 120 T 260 80 T 310 130 T 356 90" fill="none" stroke="url(#cyan-glow)" stroke-width="2.5" filter="url(#glow-blur)" />
-    <path class="anim-telemetry" d="M 16 140 Q 60 110, 100 135 T 180 120 T 260 80 T 310 130 T 356 90" fill="none" stroke="#38bdf8" stroke-width="2" />
-    
-    <!-- Secondary trend line -->
-    <path d="M 16 180 Q 70 190, 120 165 T 200 170 T 280 130 T 356 160" fill="none" stroke="url(#purple-glow)" stroke-width="1.8" stroke-dasharray="4,4" opacity="0.8" />
-
-    <!-- Anomaly Alert Indicator Node (Pulsing) -->
-    <g class="anim-alert">
-      <circle cx="260" cy="80" r="8" fill="#ef4444" fill-opacity="0.4" filter="url(#glow-blur)" />
-      <circle cx="260" cy="80" r="4.5" fill="#ef4444" stroke="#ffffff" stroke-width="1.5" />
-      <rect x="230" y="52" width="60" height="18" rx="4" fill="#ef4444" />
-      <text x="260" y="64" fill="#ffffff" font-family="'Space Grotesk', sans-serif" font-size="8" font-weight="700" text-anchor="middle">ANOMALY</text>
+    <!-- Metric pills -->
+    <g class="ag-m1">
+      <rect x="20" y="56" width="192" height="64" rx="10" fill="#1e293b" fill-opacity="0.55" stroke="#334155" stroke-width="0.8"/>
+      <text x="34" y="76" fill="#64748b" font-family="sans-serif" font-size="9" font-weight="600" letter-spacing="0.8">INFERENCE LATENCY</text>
+      <text x="34" y="104" fill="#38bdf8" font-family="sans-serif" font-size="22" font-weight="700">24.5ms</text>
+      <text x="136" y="102" fill="#0284c7" font-family="sans-serif" font-size="10" font-weight="600">P95</text>
+    </g>
+    <g class="ag-m2">
+      <rect x="224" y="56" width="192" height="64" rx="10" fill="#1e293b" fill-opacity="0.55" stroke="#334155" stroke-width="0.8"/>
+      <text x="238" y="76" fill="#64748b" font-family="sans-serif" font-size="9" font-weight="600" letter-spacing="0.8">CLASSIFIER PR-AUC</text>
+      <text x="238" y="104" fill="#a855f7" font-family="sans-serif" font-size="22" font-weight="700">91.8%</text>
+      <text x="324" y="102" fill="#c084fc" font-family="sans-serif" font-size="10" font-weight="600">ACC 94.7%</text>
+    </g>
+    <g class="ag-m3">
+      <rect x="428" y="56" width="192" height="64" rx="10" fill="#1e293b" fill-opacity="0.55" stroke="#334155" stroke-width="0.8"/>
+      <text x="442" y="76" fill="#64748b" font-family="sans-serif" font-size="9" font-weight="600" letter-spacing="0.8">4-TIER FALLBACK SLA</text>
+      <text x="442" y="104" fill="#34d399" font-family="sans-serif" font-size="22" font-weight="700">99.9%</text>
+      <text x="532" y="102" fill="#059669" font-family="sans-serif" font-size="10" font-weight="600">FastAPI</text>
     </g>
 
-    <!-- GNN Nodes cluster (Breathing motion) -->
-    <g class="anim-gnn-nodes" transform="translate(40, 170)">
-      <line x1="30" y1="20" x2="80" y2="10" stroke="#475569" stroke-width="1" />
-      <line x1="80" y1="10" x2="130" y2="35" stroke="#475569" stroke-width="1" />
-      <line x1="30" y1="20" x2="60" y2="45" stroke="#475569" stroke-width="1" />
-      <line x1="60" y1="45" x2="130" y2="35" stroke="#475569" stroke-width="1" />
-      
-      <circle cx="30" cy="20" r="5" fill="#38bdf8" />
-      <circle cx="80" cy="10" r="6" fill="#a855f7" />
-      <circle cx="60" cy="45" r="4" fill="#34d399" />
-      <circle cx="130" cy="35" r="7" fill="#f43f5e" />
-      <text x="145" y="38" fill="#94a3b8" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="600">GNN Graph Cluster</text>
+    <!-- Left panel: Waveform -->
+    <rect x="20" y="132" width="416" height="274" rx="12" fill="#0f172a" fill-opacity="0.7" stroke="#334155" stroke-width="0.8"/>
+    <text x="36" y="154" fill="#cbd5e1" font-family="sans-serif" font-size="11" font-weight="600">PyTorch LSTM + GNN Telemetry</text>
+    <text x="36" y="170" fill="#64748b" font-family="sans-serif" font-size="9">5-Fold TimeSeries · Sub-100ms Inference</text>
+    <path class="ag-wave1" d="M 36 255 Q 86 222,122 247 T 203 232 T 286 188 T 340 234 T 420 196" fill="none" stroke="url(#ag-cyan)" stroke-width="2.5" filter="url(#ag-soft)"/>
+    <path class="ag-wave1" d="M 36 255 Q 86 222,122 247 T 203 232 T 286 188 T 340 234 T 420 196" fill="none" stroke="#38bdf8" stroke-width="2"/>
+    <path class="ag-wave2" d="M 36 290 Q 90 303,130 278 T 216 283 T 298 248 T 420 268" fill="none" stroke="url(#ag-purple)" stroke-width="1.6" opacity="0.7"/>
+    <g class="ag-anomaly">
+      <circle cx="286" cy="188" r="10" fill="#ef4444" fill-opacity="0.3" filter="url(#ag-glow)"/>
+      <circle cx="286" cy="188" r="5" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>
+      <rect x="254" y="162" width="64" height="18" rx="4" fill="#ef4444"/>
+      <text x="286" y="174" fill="#fff" font-family="sans-serif" font-size="8" font-weight="700" text-anchor="middle">ANOMALY</text>
     </g>
-  </g>
+    <!-- GNN nodes -->
+    <line x1="62" y1="332" x2="114" y2="322" stroke="#475569" stroke-width="1.2"/>
+    <line x1="114" y1="322" x2="168" y2="346" stroke="#475569" stroke-width="1.2"/>
+    <line x1="62" y1="332" x2="96" y2="358" stroke="#475569" stroke-width="1.2"/>
+    <line x1="96" y1="358" x2="168" y2="346" stroke="#475569" stroke-width="1.2"/>
+    <circle class="ag-node1" cx="62" cy="332" r="6" fill="#38bdf8"/>
+    <circle class="ag-node2" cx="114" cy="322" r="7" fill="#a855f7"/>
+    <circle class="ag-node3" cx="96" cy="358" r="5" fill="#34d399"/>
+    <circle class="ag-node4" cx="168" cy="346" r="8" fill="#f43f5e" filter="url(#ag-soft)"/>
+    <text x="184" y="350" fill="#94a3b8" font-family="sans-serif" font-size="9" font-weight="600">GNN Cluster</text>
 
-  <!-- Right Panel: UEBA Live Event Stream -->
-  <g transform="translate(408, 142)">
-    <rect width="208" height="234" rx="12" fill="#0f172a" fill-opacity="0.65" stroke="#334155" stroke-width="0.8" />
-    <text x="14" y="24" fill="#cbd5e1" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="600">Live UEBA Stream</text>
+    <!-- Right panel: Event stream -->
+    <rect x="448" y="132" width="332" height="274" rx="12" fill="#0f172a" fill-opacity="0.7" stroke="#334155" stroke-width="0.8"/>
+    <text x="464" y="154" fill="#cbd5e1" font-family="sans-serif" font-size="11" font-weight="600">Live UEBA Threat Stream</text>
 
-    <!-- Event 1 -->
-    <g transform="translate(12, 40)">
-      <rect width="184" height="42" rx="6" fill="#1e293b" fill-opacity="0.7" stroke="#ef4444" stroke-width="0.8" stroke-opacity="0.6" />
-      <circle cx="12" cy="21" r="3.5" fill="#ef4444" />
-      <text x="24" y="18" fill="#f87171" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700">Privilege Escalation</text>
-      <text x="24" y="32" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="8">Risk Score: 0.94 &middot; 24.5ms</text>
+    <g class="ag-e1">
+      <rect x="460" y="164" width="308" height="48" rx="6" fill="#1e293b" fill-opacity="0.7" stroke="#ef4444" stroke-width="0.8" stroke-opacity="0.7"/>
+      <circle cx="474" cy="188" r="4" fill="#ef4444" filter="url(#ag-soft)"/>
+      <text x="488" y="183" fill="#f87171" font-family="sans-serif" font-size="9.5" font-weight="700">Privilege Escalation Detected</text>
+      <text x="488" y="200" fill="#94a3b8" font-family="sans-serif" font-size="8">Risk Score: 0.94 · Flagged in 24.5ms</text>
     </g>
-
-    <!-- Event 2 -->
-    <g transform="translate(12, 88)">
-      <rect width="184" height="42" rx="6" fill="#1e293b" fill-opacity="0.5" stroke="#334155" stroke-width="0.8" />
-      <circle cx="12" cy="21" r="3.5" fill="#f59e0b" />
-      <text x="24" y="18" fill="#fbbf24" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700">Abnormal Data Egress</text>
-      <text x="24" y="32" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="8">Volume Spikes &middot; Redis OK</text>
+    <g class="ag-e2">
+      <rect x="460" y="220" width="308" height="48" rx="6" fill="#1e293b" fill-opacity="0.55" stroke="#334155" stroke-width="0.8"/>
+      <circle cx="474" cy="244" r="4" fill="#f59e0b"/>
+      <text x="488" y="239" fill="#fbbf24" font-family="sans-serif" font-size="9.5" font-weight="700">Abnormal Data Egress</text>
+      <text x="488" y="256" fill="#94a3b8" font-family="sans-serif" font-size="8">Volume spike 3.4× baseline</text>
     </g>
-
-    <!-- Event 3 -->
-    <g transform="translate(12, 136)">
-      <rect width="184" height="42" rx="6" fill="#1e293b" fill-opacity="0.5" stroke="#334155" stroke-width="0.8" />
-      <circle cx="12" cy="21" r="3.5" fill="#10b981" />
-      <text x="24" y="18" fill="#34d399" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700">WebSocket Stream sync</text>
-      <text x="24" y="32" fill="#94a3b8" font-family="'Inter', sans-serif" font-size="8">React SOC UI Connected</text>
+    <g class="ag-e3">
+      <rect x="460" y="276" width="308" height="48" rx="6" fill="#1e293b" fill-opacity="0.55" stroke="#334155" stroke-width="0.8"/>
+      <circle cx="474" cy="300" r="4" fill="#10b981"/>
+      <text x="488" y="295" fill="#34d399" font-family="sans-serif" font-size="9.5" font-weight="700">WebSocket SOC Sync</text>
+      <text x="488" y="312" fill="#94a3b8" font-family="sans-serif" font-size="8">React SOC connected · Latency 8ms</text>
     </g>
-
-    <!-- Event 4 -->
-    <g transform="translate(12, 184)">
-      <rect width="184" height="38" rx="6" fill="#1e293b" fill-opacity="0.3" stroke="#334155" stroke-width="0.8" />
-      <circle cx="12" cy="19" r="3.5" fill="#38bdf8" />
-      <text x="24" y="16" fill="#38bdf8" font-family="'Space Grotesk', sans-serif" font-size="8.5" font-weight="700">LSTM Autoencoder Heartbeat</text>
-      <text x="24" y="28" fill="#64748b" font-family="'Inter', sans-serif" font-size="7.5">Model Latency: 18.2ms</text>
+    <g class="ag-e4">
+      <rect x="460" y="332" width="308" height="48" rx="6" fill="#1e293b" fill-opacity="0.3" stroke="#334155" stroke-width="0.8"/>
+      <circle cx="474" cy="356" r="4" fill="#38bdf8"/>
+      <text x="488" y="351" fill="#38bdf8" font-family="sans-serif" font-size="9" font-weight="700">LSTM Autoencoder Heartbeat</text>
+      <text x="488" y="368" fill="#64748b" font-family="sans-serif" font-size="8">Latency: 18.2ms · Batch: 512</text>
     </g>
   </g>
 </svg>
