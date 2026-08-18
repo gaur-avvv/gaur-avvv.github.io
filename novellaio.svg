@@ -15,13 +15,51 @@
       <stop offset="0%" stop-color="#f59e0b" />
       <stop offset="100%" stop-color="#fbbf24" />
     </linearGradient>
+    <linearGradient id="flow-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ec4899" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
     <pattern id="story-grid" width="20" height="20" patternUnits="userSpaceOnUse">
       <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#3b0764" stroke-width="0.5" stroke-opacity="0.3" />
     </pattern>
     <filter id="cosmic-glow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feGaussianBlur stdDeviation="5" result="blur" />
       <feComposite in="SourceGraphic" in2="blur" operator="over" />
     </filter>
+    <filter id="subtle-glow" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <style>
+      @keyframes branch-pulse {
+        0%, 100% { filter: drop-shadow(0 0 4px #ec4899); opacity: 0.95; }
+        50% { filter: drop-shadow(0 0 12px #a855f7); opacity: 1; }
+      }
+      @keyframes dash-flow {
+        0% { stroke-dashoffset: 40; }
+        100% { stroke-dashoffset: 0; }
+      }
+      @keyframes wave-flow {
+        0% { transform: translateX(0); }
+        50% { transform: translateX(-15px) scaleY(1.15); }
+        100% { transform: translateX(0); }
+      }
+      @keyframes float-badge {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-3px); }
+      }
+      @keyframes beacon-ping {
+        0% { r: 3.5px; opacity: 1; }
+        70% { r: 8px; opacity: 0; }
+        100% { r: 3.5px; opacity: 0; }
+      }
+      .anim-branch { animation: branch-pulse 4s ease-in-out infinite; }
+      .anim-flow-line { stroke-dasharray: 6, 4; animation: dash-flow 2.5s linear infinite; }
+      .anim-wave { transform-origin: center; animation: wave-flow 3.5s ease-in-out infinite; }
+      .anim-float { animation: float-badge 3s ease-in-out infinite; }
+      .anim-beacon { animation: beacon-ping 2s cubic-bezier(0, 0.2, 0.8, 1) infinite; }
+    </style>
   </defs>
 
   <!-- Background Base -->
@@ -37,9 +75,13 @@
   <circle cx="56" cy="21" r="5" fill="#10b981" opacity="0.85" />
 
   <text x="80" y="25" fill="#f0abfc" font-family="'Space Grotesk', -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1">NOVELLAIO // MULTI-MODAL STORY STUDIO &amp; MCP AGENT</text>
-  <rect x="500" y="12" width="118" height="18" rx="9" fill="#a855f7" fill-opacity="0.2" stroke="#d946ef" stroke-width="0.8" />
-  <circle cx="512" cy="21" r="3" fill="#d946ef" />
-  <text x="522" y="24" fill="#fae8ff" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="600">MCP JSON-RPC 2.0</text>
+  
+  <g class="anim-float" transform="translate(500, 12)">
+    <rect width="118" height="18" rx="9" fill="#a855f7" fill-opacity="0.2" stroke="#d946ef" stroke-width="0.8" />
+    <circle cx="12" cy="9" r="3" fill="#d946ef" />
+    <circle class="anim-beacon" cx="12" cy="9" r="3" fill="none" stroke="#d946ef" stroke-width="1.2" />
+    <text x="22" y="12" fill="#fae8ff" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="600">MCP JSON-RPC 2.0</text>
+  </g>
 
   <!-- Metric Pill 1: Branching Engine -->
   <g transform="translate(24, 60)">
@@ -77,27 +119,28 @@
       <rect x="0" y="45" width="80" height="32" rx="6" fill="#581c87" stroke="#c084fc" stroke-width="1" />
       <text x="40" y="65" fill="#ffffff" font-family="'Space Grotesk', sans-serif" font-size="8.5" font-weight="700" text-anchor="middle">Chapter 1</text>
 
-      <!-- Connecting Lines -->
-      <path d="M 80 61 C 110 61, 110 20, 135 20" fill="none" stroke="#ec4899" stroke-width="1.5" />
-      <path d="M 80 61 C 110 61, 110 61, 135 61" fill="none" stroke="#a855f7" stroke-width="1.5" />
-      <path d="M 80 61 C 110 61, 110 102, 135 102" fill="none" stroke="#38bdf8" stroke-width="1.5" />
+      <!-- Connecting Lines with Animated Dash Flow -->
+      <path class="anim-flow-line" d="M 80 61 C 110 61, 110 20, 135 20" fill="none" stroke="#ec4899" stroke-width="1.6" />
+      <path class="anim-flow-line" d="M 80 61 C 110 61, 110 61, 135 61" fill="none" stroke="#a855f7" stroke-width="1.6" />
+      <path class="anim-flow-line" d="M 80 61 C 110 61, 110 102, 135 102" fill="none" stroke="#38bdf8" stroke-width="1.6" />
 
       <!-- Branch 1 (Choice A) -->
       <rect x="135" y="4" width="90" height="32" rx="6" fill="#701a75" stroke="#f472b6" stroke-width="0.8" />
       <text x="180" y="24" fill="#fdf2f8" font-family="'Space Grotesk', sans-serif" font-size="8" font-weight="700" text-anchor="middle">Dragon Cavern</text>
 
-      <!-- Branch 2 (Choice B - Active) -->
-      <rect x="135" y="45" width="90" height="32" rx="6" fill="#831843" stroke="#f43f5e" stroke-width="1.2" filter="url(#cosmic-glow)" />
-      <rect x="135" y="45" width="90" height="32" rx="6" fill="#831843" stroke="#fb7185" stroke-width="1.2" />
-      <text x="180" y="65" fill="#ffffff" font-family="'Space Grotesk', sans-serif" font-size="8" font-weight="700" text-anchor="middle">Crystal Citadel</text>
+      <!-- Branch 2 (Choice B - Active with Pulse Glow) -->
+      <g class="anim-branch">
+        <rect x="135" y="45" width="90" height="32" rx="6" fill="#831843" stroke="#fb7185" stroke-width="1.5" />
+        <text x="180" y="65" fill="#ffffff" font-family="'Space Grotesk', sans-serif" font-size="8" font-weight="700" text-anchor="middle">Crystal Citadel</text>
+      </g>
 
       <!-- Branch 3 (Choice C) -->
       <rect x="135" y="86" width="90" height="32" rx="6" fill="#1e1b4b" stroke="#38bdf8" stroke-width="0.8" />
       <text x="180" y="106" fill="#f0f9ff" font-family="'Space Grotesk', sans-serif" font-size="8" font-weight="700" text-anchor="middle">Shadow Portal</text>
 
       <!-- Sub-branch from Active Branch -->
-      <path d="M 225 61 C 245 61, 245 42, 260 42" fill="none" stroke="#fb7185" stroke-width="1.5" />
-      <path d="M 225 61 C 245 61, 245 80, 260 80" fill="none" stroke="#fb7185" stroke-width="1.5" />
+      <path class="anim-flow-line" d="M 225 61 C 245 61, 245 42, 260 42" fill="none" stroke="#fb7185" stroke-width="1.5" />
+      <path class="anim-flow-line" d="M 225 61 C 245 61, 245 80, 260 80" fill="none" stroke="#fb7185" stroke-width="1.5" />
 
       <circle cx="264" cy="42" r="4.5" fill="#34d399" />
       <circle cx="264" cy="80" r="4.5" fill="#fbbf24" />
@@ -105,10 +148,12 @@
       <text x="274" y="83" fill="#fbbf24" font-family="'Space Grotesk', sans-serif" font-size="7.5" font-weight="600">Plot Twist</text>
     </g>
 
-    <!-- Audio waveform bar along bottom of left panel -->
+    <!-- Animated Audio Waveform -->
     <g transform="translate(20, 192)">
       <text x="0" y="10" fill="#d8b4fe" font-family="'Space Grotesk', sans-serif" font-size="8" font-weight="600">TTS Narration &amp; Ambient Drone:</text>
-      <path d="M 140 8 Q 155 0, 170 8 T 200 8 T 230 8 T 260 8 T 290 8 T 320 8" fill="none" stroke="url(#cosmic-pink)" stroke-width="2" />
+      <g class="anim-wave">
+        <path d="M 140 8 Q 155 -2, 170 8 T 200 8 T 230 8 T 260 8 T 290 8 T 320 8" fill="none" stroke="url(#cosmic-pink)" stroke-width="2.2" filter="url(#subtle-glow)" />
+      </g>
     </g>
   </g>
 

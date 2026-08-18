@@ -15,9 +15,28 @@
       <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#064e3b" stroke-width="0.5" stroke-opacity="0.4" />
     </pattern>
     <filter id="emerald-blur" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feGaussianBlur stdDeviation="5" result="blur" />
       <feComposite in="SourceGraphic" in2="blur" operator="over" />
     </filter>
+
+    <style>
+      @keyframes bar-pulse {
+        0%, 100% { transform: scaleX(1); opacity: 0.9; }
+        50% { transform: scaleX(1.02); opacity: 1; filter: drop-shadow(0 0 8px #10b981); }
+      }
+      @keyframes shield-heartbeat {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.08); filter: drop-shadow(0 0 10px #34d399); }
+      }
+      @keyframes beacon-ping-green {
+        0% { r: 3px; opacity: 1; }
+        75% { r: 8px; opacity: 0; }
+        100% { r: 3px; opacity: 0; }
+      }
+      .anim-bar-active { transform-origin: left center; animation: bar-pulse 3s ease-in-out infinite; }
+      .anim-shield { transform-origin: center center; animation: shield-heartbeat 2.5s ease-in-out infinite; }
+      .anim-ping-green { animation: beacon-ping-green 1.8s cubic-bezier(0, 0.2, 0.8, 1) infinite; }
+    </style>
   </defs>
 
   <!-- Background Base -->
@@ -33,9 +52,13 @@
   <circle cx="56" cy="21" r="5" fill="#10b981" opacity="0.85" />
 
   <text x="80" y="25" fill="#6ee7b7" font-family="'Space Grotesk', -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1">AROGYA AI // DUAL-ENGINE CLINICAL DIAGNOSTIC PIPELINE</text>
-  <rect x="525" y="12" width="92" height="18" rx="9" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-width="0.8" />
-  <circle cx="537" cy="21" r="3" fill="#10b981" />
-  <text x="547" y="24" fill="#a7f3d0" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="600">399 ICD-MAP</text>
+  
+  <g transform="translate(525, 12)">
+    <rect width="92" height="18" rx="9" fill="#10b981" fill-opacity="0.2" stroke="#10b981" stroke-width="0.8" />
+    <circle cx="12" cy="9" r="3" fill="#10b981" />
+    <circle class="anim-ping-green" cx="12" cy="9" r="3" fill="none" stroke="#10b981" stroke-width="1.2" />
+    <text x="22" y="12" fill="#a7f3d0" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="600">399 ICD-MAP</text>
+  </g>
 
   <!-- Metric Pill 1: ICD Coverage -->
   <g transform="translate(24, 60)">
@@ -61,19 +84,21 @@
     <text x="96" y="50" fill="#10b981" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="600">PyTest Verified</text>
   </g>
 
-  <!-- Main Visual Area: Clinical Prediction Bar Charts & Cosine Similarity Matrix (Left) -->
+  <!-- Main Visual Area: Clinical Prediction Bar Charts (Left) -->
   <g transform="translate(24, 142)">
     <rect width="372" height="234" rx="12" fill="#03251d" fill-opacity="0.5" stroke="#047857" stroke-width="0.8" />
     <text x="16" y="24" fill="#a7f3d0" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="600">Disease Probability &amp; Cosine Similarity</text>
     <text x="16" y="40" fill="#6ee7b7" font-family="'Inter', sans-serif" font-size="9">Dual Engine: Scikit-learn Classifier + NLP Vector Matching</text>
 
-    <!-- Condition 1 -->
+    <!-- Condition 1 (Animated Active Bar) -->
     <g transform="translate(16, 56)">
       <text x="0" y="12" fill="#e2e8f0" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="600">ICD-10 J45.909 (Asthma Acute Exacerbation)</text>
       <text x="340" y="12" fill="#34d399" font-family="'Space Grotesk', sans-serif" font-size="9.5" font-weight="700" text-anchor="end">98.6%</text>
       <rect y="18" width="340" height="8" rx="4" fill="#064e3b" />
-      <rect y="18" width="335" height="8" rx="4" fill="url(#emerald-laser)" filter="url(#emerald-blur)" opacity="0.6" />
-      <rect y="18" width="335" height="8" rx="4" fill="url(#emerald-laser)" />
+      <g class="anim-bar-active">
+        <rect y="18" width="335" height="8" rx="4" fill="url(#emerald-laser)" filter="url(#emerald-blur)" opacity="0.7" />
+        <rect y="18" width="335" height="8" rx="4" fill="url(#emerald-laser)" />
+      </g>
     </g>
 
     <!-- Condition 2 -->
@@ -106,9 +131,9 @@
     <rect width="208" height="234" rx="12" fill="#03251d" fill-opacity="0.5" stroke="#047857" stroke-width="0.8" />
     <text x="14" y="24" fill="#a7f3d0" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="600">Clinical Security &amp; RBAC</text>
 
-    <!-- Security Check 1 -->
-    <g transform="translate(12, 40)">
-      <rect width="184" height="42" rx="6" fill="#064e3b" fill-opacity="0.4" stroke="#047857" stroke-width="0.8" />
+    <!-- Security Check 1 (Heartbeat) -->
+    <g class="anim-shield" transform="translate(12, 40)">
+      <rect width="184" height="42" rx="6" fill="#064e3b" fill-opacity="0.5" stroke="#047857" stroke-width="1" />
       <circle cx="12" cy="21" r="3.5" fill="#34d399" />
       <text x="24" y="18" fill="#34d399" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700">RBAC Practitioner Portal</text>
       <text x="24" y="32" fill="#6ee7b7" font-family="'Inter', sans-serif" font-size="8">500+ Clinical Records Safe</text>

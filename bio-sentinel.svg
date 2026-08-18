@@ -19,9 +19,28 @@
       <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#3b0764" stroke-width="0.5" stroke-opacity="0.35" />
     </pattern>
     <filter id="purple-blur" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feGaussianBlur stdDeviation="5" result="blur" />
       <feComposite in="SourceGraphic" in2="blur" operator="over" />
     </filter>
+
+    <style>
+      @keyframes radar-spin {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes beacon-ripple {
+        0% { r: 3.5px; opacity: 1; }
+        70% { r: 14px; opacity: 0; }
+        100% { r: 3.5px; opacity: 0; }
+      }
+      @keyframes flow-agent {
+        0% { stroke-dashoffset: 20; }
+        100% { stroke-dashoffset: 0; }
+      }
+      .anim-radar { transform-origin: 100px 90px; animation: radar-spin 8s linear infinite; }
+      .anim-beacon { animation: beacon-ripple 2.2s cubic-bezier(0, 0.2, 0.8, 1) infinite; }
+      .anim-agent-line { stroke-dasharray: 4, 3; animation: flow-agent 1.8s linear infinite; }
+    </style>
   </defs>
 
   <!-- Background Base -->
@@ -37,9 +56,13 @@
   <circle cx="56" cy="21" r="5" fill="#10b981" opacity="0.85" />
 
   <text x="80" y="25" fill="#d8b4fe" font-family="'Space Grotesk', -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1">BIO-SENTINELX // RAG &amp; AGENTIC BIOMEDICAL ENGINE</text>
-  <rect x="510" y="12" width="108" height="18" rx="9" fill="#9333ea" fill-opacity="0.2" stroke="#c084fc" stroke-width="0.8" />
-  <circle cx="522" cy="21" r="3" fill="#c084fc" />
-  <text x="532" y="24" fill="#e9d5ff" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="600">NIT 1st PLACE</text>
+  
+  <g transform="translate(510, 12)">
+    <rect width="108" height="18" rx="9" fill="#9333ea" fill-opacity="0.2" stroke="#c084fc" stroke-width="0.8" />
+    <circle cx="12" cy="9" r="3" fill="#c084fc" />
+    <circle class="anim-beacon" cx="12" cy="9" r="3" fill="none" stroke="#c084fc" stroke-width="1.2" />
+    <text x="22" y="12" fill="#e9d5ff" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="600">NIT 1st PLACE</text>
+  </g>
 
   <!-- Metric Pill 1: RAG Queries -->
   <g transform="translate(24, 60)">
@@ -71,15 +94,21 @@
     <text x="16" y="24" fill="#e9d5ff" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="600">LangChain &amp; Hugging Face Agent Workflow</text>
     <text x="16" y="40" fill="#a78bfa" font-family="'Inter', sans-serif" font-size="9">Multi-Modal Embeddings &middot; 99.9% Uptime</text>
 
-    <!-- Vector space visualization with cosine distance nodes -->
+    <!-- Vector space visualization with rotating radar & nodes -->
     <g transform="translate(20, 50)">
       <!-- Radar grid circles -->
       <circle cx="100" cy="90" r="70" fill="none" stroke="#4c1d95" stroke-width="0.6" stroke-dasharray="3,3" />
       <circle cx="100" cy="90" r="45" fill="none" stroke="#6b21a8" stroke-width="0.8" />
       <circle cx="100" cy="90" r="20" fill="none" stroke="#9333ea" stroke-width="1" />
       
-      <!-- Query Vector Center Point -->
+      <!-- Rotating radar beam line -->
+      <g class="anim-radar">
+        <line x1="100" y1="90" x2="100" y2="20" stroke="url(#purple-laser)" stroke-width="1.8" opacity="0.8" filter="url(#purple-blur)" />
+      </g>
+
+      <!-- Query Vector Center Point (Beacon) -->
       <circle cx="100" cy="90" r="6" fill="#c084fc" filter="url(#purple-blur)" />
+      <circle class="anim-beacon" cx="100" cy="90" r="4" fill="none" stroke="#c084fc" stroke-width="1.5" />
       <circle cx="100" cy="90" r="3.5" fill="#ffffff" />
       <text x="110" y="86" fill="#f5d0fe" font-family="'Space Grotesk', sans-serif" font-size="8" font-weight="700">Vector Anchor</text>
 
@@ -98,7 +127,7 @@
         <text x="10" y="16" fill="#e9d5ff" font-family="'Space Grotesk', sans-serif" font-size="8.5" font-weight="700">1. Vector Retrieval</text>
         <text x="10" y="27" fill="#a78bfa" font-family="'Inter', sans-serif" font-size="7.5">Top-k Dense Matching</text>
 
-        <path d="M 67 34 L 67 44" stroke="#c084fc" stroke-width="1" />
+        <path class="anim-agent-line" d="M 67 34 L 67 44" stroke="#c084fc" stroke-width="1.2" />
         
         <g transform="translate(0, 44)">
           <rect width="135" height="34" rx="6" fill="#2e1065" stroke="#7e22ce" stroke-width="0.8" />
@@ -106,7 +135,7 @@
           <text x="10" y="27" fill="#a78bfa" font-family="'Inter', sans-serif" font-size="7.5">Hugging Face ADK</text>
         </g>
 
-        <path d="M 67 78 L 67 88" stroke="#c084fc" stroke-width="1" />
+        <path class="anim-agent-line" d="M 67 78 L 67 88" stroke="#c084fc" stroke-width="1.2" />
 
         <g transform="translate(0, 88)">
           <rect width="135" height="34" rx="6" fill="#2e1065" stroke="#7e22ce" stroke-width="0.8" />
