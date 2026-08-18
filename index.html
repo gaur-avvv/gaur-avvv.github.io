@@ -269,12 +269,44 @@
         }
 
         /* Project layout & specific brand-colored highlights */
+        .proj-novella {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .proj-novella:hover {
+            background-color: #140728 !important;
+            border-color: #d946ef !important;
+            box-shadow: 0 12px 40px rgba(217, 70, 239, 0.22);
+        }
+
+        html:not(.dark) .proj-novella:hover {
+            background-color: #fdf4ff !important;
+            border-color: #c026d3 !important;
+            box-shadow: 0 12px 40px rgba(192, 38, 211, 0.18);
+        }
+
+        .proj-aegis {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .proj-aegis:hover {
+            background-color: #050a15 !important;
+            border-color: #06b6d4 !important;
+            box-shadow: 0 12px 40px rgba(6, 182, 212, 0.22);
+        }
+
+        html:not(.dark) .proj-aegis:hover {
+            background-color: #f0f9ff !important;
+            border-color: #0284c7 !important;
+            box-shadow: 0 12px 40px rgba(2, 132, 199, 0.18);
+        }
+
         .proj-sentinel {
             transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .proj-sentinel:hover {
-            background-color: #050a15 !important;
+            background-color: #08031a !important;
             border-color: var(--brand) !important;
             box-shadow: 0 12px 40px rgba(151, 69, 245, 0.22);
         }
@@ -290,7 +322,7 @@
         }
 
         .proj-arogya:hover {
-            background-color: #0a1410 !important;
+            background-color: #031510 !important;
             border-color: #10b981 !important;
             box-shadow: 0 12px 40px rgba(16, 185, 129, 0.22);
         }
@@ -306,15 +338,15 @@
         }
 
         .proj-shake:hover {
-            background-color: #120505 !important;
+            background-color: #1f0a0a !important;
             border-color: #ef4444 !important;
             box-shadow: 0 12px 40px rgba(239, 68, 68, 0.22);
         }
 
         html:not(.dark) .proj-shake:hover {
-            background-color: #fdf2f2 !important;
-            border-color: #ef4444 !important;
-            box-shadow: 0 12px 40px rgba(239, 68, 68, 0.18);
+            background-color: #fef2f2 !important;
+            border-color: #dc2626 !important;
+            box-shadow: 0 12px 40px rgba(220, 38, 38, 0.18);
         }
 
         .project-img-wrapper {
@@ -334,8 +366,6 @@
             transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-
-
         .role-rotator span {
             font-weight: 600;
         }
@@ -347,24 +377,50 @@
             opacity: 0.6;
         }
 
-        \n
+        /* Hover Zoom Animations */
+        .proj-novella:hover .project-img {
+            transform: scale(1.04);
+        }
 
-        /* Bio-SentinelX: translate left slightly + zoom */
+        .proj-aegis:hover .project-img {
+            transform: scale(1.04);
+        }
+
         .proj-sentinel:hover .project-img {
-            transform: translateX(-10px) scale(1.06);
+            transform: translateX(-6px) scale(1.04);
         }
 
-        /* Arogya AI: translate up slightly + zoom */
         .proj-arogya:hover .project-img {
-            transform: translateY(-8px) scale(1.06);
+            transform: translateY(-6px) scale(1.04);
         }
 
-        /* ShakeAlert: subtle rotation tilt + zoom (seismic effect) */
         .proj-shake:hover .project-img {
-            transform: rotate(2deg) scale(1.08);
+            transform: scale(1.04);
         }
 
-        /* Project action buttons hover effects (brand/project primary color on hover) */
+        /* Project action buttons hover effects */
+        .btn-novella-live {
+            background: var(--outline) !important;
+            color: var(--primary) !important;
+            transition: all 0.3s ease;
+        }
+
+        .btn-novella-live:hover {
+            background: #d946ef !important;
+            color: #ffffff !important;
+        }
+
+        .btn-aegis-live {
+            background: var(--outline) !important;
+            color: var(--primary) !important;
+            transition: all 0.3s ease;
+        }
+
+        .btn-aegis-live:hover {
+            background: #06b6d4 !important;
+            color: #ffffff !important;
+        }
+
         .btn-sentinel-live {
             background: var(--outline) !important;
             color: var(--primary) !important;
@@ -397,42 +453,6 @@
             background: #ef4444 !important;
             color: #ffffff !important;
         }
-
-
-        /* Project action buttons hover effects (project primary color on hover) */
-        .btn-sentinel-live {
-            background: var(--outline) !important;
-            color: var(--primary) !important;
-            transition: all 0.3s ease;
-        }
-
-        .btn-sentinel-live:hover {
-            background: var(--brand) !important;
-            color: #ffffff !important;
-        }
-
-        .btn-arogya-live {
-            background: var(--outline) !important;
-            color: var(--primary) !important;
-            transition: all 0.3s ease;
-        }
-
-        .btn-arogya-live:hover {
-            background: #10b981 !important;
-            color: #ffffff !important;
-        }
-
-        .btn-shake-live {
-            background: var(--outline) !important;
-            color: var(--primary) !important;
-            transition: all 0.3s ease;
-        }
-
-        .btn-shake-live:hover {
-            background: #ef4444 !important;
-            color: #ffffff !important;
-        }
-
 
         /* Profile Picture Hover Accent */
         .profile-pic-container:hover {
@@ -967,8 +987,8 @@
                     style="font-family:'Outfit',sans-serif;font-size:.95rem;color:var(--secondary);margin-bottom:14px">
                     <div class="role-rotator">
                         <span>ML Engineer &amp; AI Researcher</span>
-                        <span>Full-Stack Architect</span>
-                        <span>Open Source Developer</span>
+                        <span>Amazon ML Summer School '26 Mentee</span>
+                        <span>Full-Stack Architect &amp; Open Source Dev</span>
                     </div>
                 </div>
                 <!-- Enlarged Social Pills -->
@@ -1020,25 +1040,44 @@
             <h3
                 style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.45rem;color:var(--primary);display:flex;align-items:center;gap:12px;margin-bottom:20px">
                 About <span class="section-rule"></span></h3>
-            <div class="bento-card reveal-on-scroll rounded-2xl" style="padding:22px;">
-                <ul
-                    style="margin:0;padding:0;list-style:none;color:var(--on-sv);font-size:.84rem;line-height:1.75;display:flex;flex-direction:column;gap:8px;">
-                    <li style="display:flex;gap:10px;"><span
-                            style="color:var(--primary);flex-shrink:0;font-size:1rem"></span><span>Final-year <span
-                                class="kw">CSE @ VIT Vellore</span> &middot; <span class="kw">8.11 CGPA</span></span>
+            <div class="bento-card reveal-on-scroll rounded-2xl" style="padding:24px;">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:18px;">
+                    <!-- Highlight Card 1: Academic & Rank -->
+                    <div style="background:color-mix(in srgb,var(--surface) 60%,transparent);border:1px solid var(--outline);border-radius:0.75rem;padding:16px;">
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+                            <span class="material-symbols-outlined" style="color:var(--brand);font-size:20px;">school</span>
+                            <span style="font-family:'Outfit',sans-serif;font-size:0.85rem;font-weight:700;color:var(--primary);">Academic Excellence</span>
+                        </div>
+                        <p style="margin:0;font-size:0.78rem;line-height:1.6;color:var(--on-sv);">
+                            B.Tech Computer Science &amp; Engineering at <strong style="color:var(--on-surface)">VIT Vellore (8.10 CGPA)</strong>. Secured <strong style="color:var(--brand)">VITEEE Rank 19 (Top 0.1%)</strong> nationwide out of 2+ Lakh aspirants.
+                        </p>
+                    </div>
+
+                    <!-- Highlight Card 2: Amazon ML Selection -->
+                    <div style="background:color-mix(in srgb,var(--surface) 60%,transparent);border:1px solid var(--outline);border-radius:0.75rem;padding:16px;">
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+                            <span class="material-symbols-outlined" style="color:#06b6d4;font-size:20px;">psychology</span>
+                            <span style="font-family:'Outfit',sans-serif;font-size:0.85rem;font-weight:700;color:var(--primary);">Amazon ML Summer School</span>
+                        </div>
+                        <p style="margin:0;font-size:0.78rem;line-height:1.6;color:var(--on-sv);">
+                            Selected among <strong style="color:var(--on-surface)">Top ~2% (~3,000 / 1.4 Lakh applicants)</strong>. Completed 80+ hours of advanced modules mentored by Amazon Principal Scientists across DNNs, Transformers &amp; Causal Inference.
+                        </p>
+                    </div>
+                </div>
+
+                <ul style="margin:0;padding:0;list-style:none;color:var(--on-sv);font-size:.82rem;line-height:1.75;display:flex;flex-direction:column;gap:10px;">
+                    <li style="display:flex;gap:10px;">
+                        <span style="color:var(--brand);flex-shrink:0;font-size:1rem;">&bull;</span>
+                        <span><strong style="color:var(--on-surface)">AI / ML &amp; GenAI Architecture:</strong> Specialising in <span class="kw">PyTorch</span>, <span class="kw">Graph Neural Networks (GNNs)</span>, <span class="kw">LSTM Autoencoders</span>, and production <span class="kw">RAG / Agentic AI Workflows</span> (LangChain, Hugging Face).</span>
                     </li>
-                    <li style="display:flex;gap:10px;"><span
-                            style="color:var(--primary);flex-shrink:0;font-size:1rem"></span><span>Specialising in
-                            <span class="kw">AI / ML</span>, <span class="kw">Cloud Computing</span> &amp; <span
-                                class="kw">System Design</span></span></li>
-                    <li style="display:flex;gap:10px;"><span
-                            style="color:var(--primary);flex-shrink:0;font-size:1rem"></span><span>Building scalable
-                            solutions for <span class="kw">healthcare</span> &amp; <span class="kw">environmental
-                                intelligence</span></span></li>
-                    <li style="display:flex;gap:10px;"><span
-                            style="color:var(--primary);flex-shrink:0;font-size:1rem"></span><span>Former <span
-                                class="kw">Technical Head — GeoSpatial Club</span>, leading <span class="kw">15+
-                                developers</span></span></li>
+                    <li style="display:flex;gap:10px;">
+                        <span style="color:var(--brand);flex-shrink:0;font-size:1rem;">&bull;</span>
+                        <span><strong style="color:var(--on-surface)">High-Performance Systems &amp; MLOps:</strong> Engineering resilient distributed systems using <span class="kw">FastAPI</span>, <span class="kw">Redis</span>, <span class="kw">Docker</span>, <span class="kw">Kafka</span>, and <span class="kw">GitHub Actions CI/CD</span> with sub-100ms real-time inference.</span>
+                    </li>
+                    <li style="display:flex;gap:10px;">
+                        <span style="color:var(--brand);flex-shrink:0;font-size:1rem;">&bull;</span>
+                        <span><strong style="color:var(--on-surface)">Leadership &amp; Competitive Track Record:</strong> Former <span class="kw">Technical Head — GeoSpatial Club</span> (mentoring 20+ researchers), 1st Place at <span class="kw">NIT Durgapur Ideathon</span>, Grand Finalist at <span class="kw">Anveshana 3.0</span> &amp; <span class="kw">India Innovates</span>, with <span class="kw">200+ DSA/SQL problems solved</span>.</span>
+                    </li>
                 </ul>
             </div>
         </section>
@@ -1055,9 +1094,18 @@
                         style="font-size:22px;color:var(--primary);flex-shrink:0">verified</span>
                     <div>
                         <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:var(--primary)">
-                            Google Cloud ACE</div>
-                        <div style="font-size:.6rem;color:var(--secondary);margin-top:2px">Google Associate Cloud
-                            Engineer &middot; Google Cloud &middot; 2026</div>
+                            Google Associate Cloud Engineer (ACE)</div>
+                        <div style="font-size:.6rem;color:var(--secondary);margin-top:2px">Google Cloud &middot; Certified</div>
+                    </div>
+                </div>
+                <div class="bento-card reveal-on-scroll rounded-xl"
+                    style="padding:14px;display:flex;align-items:center;gap:12px"><span
+                        class="material-symbols-outlined"
+                        style="font-size:22px;color:var(--primary);flex-shrink:0">psychology</span>
+                    <div>
+                        <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:var(--primary)">
+                            AWS Certified AI Practitioner</div>
+                        <div style="font-size:.6rem;color:var(--secondary);margin-top:2px">AIF-C01 &middot; Amazon Web Services</div>
                     </div>
                 </div>
                 <div class="bento-card reveal-on-scroll rounded-xl"
@@ -1066,19 +1114,8 @@
                         style="font-size:22px;color:var(--primary);flex-shrink:0">smart_toy</span>
                     <div>
                         <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:var(--primary)">
-                            Agentic AI</div>
-                        <div style="font-size:.6rem;color:var(--secondary);margin-top:2px">IBM &middot; 2026</div>
-                    </div>
-                </div>
-                <div class="bento-card reveal-on-scroll rounded-xl"
-                    style="padding:14px;display:flex;align-items:center;gap:12px"><span
-                        class="material-symbols-outlined"
-                        style="font-size:22px;color:var(--primary);flex-shrink:0">psychology</span>
-                    <div>
-                        <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:var(--primary)">AWS
-                            AI Practitioner</div>
-                        <div style="font-size:.6rem;color:var(--secondary);margin-top:2px">AIF-C01 &middot; AWS &middot;
-                            2026</div>
+                            IBM Agentic AI</div>
+                        <div style="font-size:.6rem;color:var(--secondary);margin-top:2px">IBM &middot; Generative &amp; Agent Systems</div>
                     </div>
                 </div>
                 <div class="bento-card reveal-on-scroll rounded-xl"
@@ -1086,21 +1123,9 @@
                         class="material-symbols-outlined"
                         style="font-size:22px;color:var(--primary);flex-shrink:0">cloud</span>
                     <div>
-                        <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:var(--primary)">OCI
-                            AI Associate</div>
-                        <div style="font-size:.6rem;color:var(--secondary);margin-top:2px">Oracle Cloud Infra 2025 AI
-                            Foundations &middot; Oracle &middot; 2025</div>
-                    </div>
-                </div>
-                <div class="bento-card reveal-on-scroll rounded-xl"
-                    style="padding:14px;display:flex;align-items:center;gap:12px"><span
-                        class="material-symbols-outlined"
-                        style="font-size:22px;color:var(--primary);flex-shrink:0">search</span>
-                    <div>
                         <div style="font-size:.7rem;font-weight:700;text-transform:uppercase;color:var(--primary)">
-                            Ethical Hacking</div>
-                        <div style="font-size:.6rem;color:var(--secondary);margin-top:2px">Footprinting &amp;
-                            Reconnaissance &middot; LinkedIn Learning &middot; 2024</div>
+                            Oracle Cloud Infrastructure AI</div>
+                        <div style="font-size:.6rem;color:var(--secondary);margin-top:2px">2025 AI Foundations Associate &middot; OCI</div>
                     </div>
                 </div>
             </div>
@@ -1109,397 +1134,313 @@
         <!-- PROJECTS -->
 
         <section style="margin-bottom:56px" id="projects">
-
             <h3
                 style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.45rem;color:var(--primary);display:flex;align-items:center;gap:12px;margin-bottom:20px">
+                Featured Projects <span class="section-rule"></span></h3>
 
-                Projects <span class="section-rule"></span></h3>
+            <div style="display:flex;flex-direction:column;gap:22px">
 
-            <div style="display:flex;flex-direction:column;gap:20px">
-
-
-
-                <!-- Bio-SentinelX -->
-
-                <div class="bento-card reveal-on-scroll project-card blueprint-grid rounded-2xl proj-sentinel"
+                <!-- 1. Novellaio (AI Story Weaver) -->
+                <div class="bento-card reveal-on-scroll project-card blueprint-grid rounded-2xl proj-novella"
                     style="overflow:hidden;transition:all 0.4s ease-in-out;">
-
                     <div class="grid grid-cols-1 md:grid-cols-12 gap-6" style="padding:22px;">
-
                         <div class="md:col-span-7 flex flex-col justify-between gap-4">
-
                             <div>
-
-                                <div
-                                    style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
-
+                                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
                                     <div>
-
-                                        <div
-                                            style="font-family:'Alegreya',serif;font-style:italic;font-size:1.6rem;font-weight:800;color:var(--primary);letter-spacing:-0.01em;">
-
-                                            Bio-SentinelX</div>
-
-                                        <div style="font-size:.68rem;color:var(--secondary);margin-top:2px">Capstone
-                                            Research &middot; Dec 2025 &ndash; Mar 2026</div>
-
+                                        <div style="font-family:'Alegreya',serif;font-style:italic;font-size:1.6rem;font-weight:800;color:var(--primary);letter-spacing:-0.01em;">
+                                            Novellaio // AI Story Weaver</div>
+                                        <div style="font-size:.68rem;color:var(--secondary);margin-top:2px">Multi-Modal Generative AI Studio &middot; Open-Source</div>
                                     </div>
-
                                     <div>
-
                                         <span class="award-badge"
-                                            style="background:rgba(151, 69, 245, 0.12);color:#9745F5;font-weight:700;display:inline-block;padding:3px 10px;">Winner
-                                            at NIT Durgapur Hackathon</span>
-
+                                            style="background:rgba(217, 70, 239, 0.12);color:#d946ef;font-weight:700;display:inline-block;padding:3px 10px;">MCP 2024-11-05 Ready</span>
                                     </div>
-
                                 </div>
 
-                                <ul
-                                    style="font-family:'Space Grotesk',sans-serif;list-style:none;padding:0;margin:14px 0 0 0;display:flex;flex-direction:column;gap:8px;font-size:.78rem;line-height:1.6;color:var(--on-sv)">
-
-                                    <li style="display:flex;gap:8px"><span
-                                            style="color:var(--primary);font-weight:700;flex-shrink:0">&bull;</span><span><span
-                                                class="kw">Engineered</span> multi-provider LLM orchestration middleware
-                                            (Gemini 2.0, Groq Llama 3, Claude Sonnet, OpenRouter, Ollama) with <span
-                                                class="kw">CoT reasoning</span>, automatic provider failover, and <span
-                                                class="kw">LRU prompt caching</span> &mdash; reducing end-to-end
-                                            inference latency by <span class="kw">40%</span>.</span></li>
-
-                                    <li style="display:flex;gap:8px"><span
-                                            style="color:var(--primary);font-weight:700;flex-shrink:0">&bull;</span><span><span
-                                                class="kw">Architected</span> dual-embedding <span class="kw">RAG
-                                                pipeline</span> (Supabase pgvector, hybrid dense + sparse retrieval,
-                                            TF-IDF chunking, 3-tier context memory) with real-time retrieval across
-                                            <span class="kw">OpenAlex (200M+ works)</span>, PubMed, WHO/CDC,
-                                            ClinicalTrials.gov.</span></li>
-
-                                    <li style="display:flex;gap:8px"><span
-                                            style="color:var(--primary);font-weight:700;flex-shrink:0">&bull;</span><span><span
-                                                class="kw">Deployed</span> stacked ensemble (XGBoost + RF + NN, <span
-                                                class="kw">98.37% accuracy</span>, 11 classes) with in-browser <span
-                                                class="kw">TFLite quantised inference</span>; containerised via Docker +
-                                            Kafka, shipping <span class="kw">155+ zero-downtime releases</span> via
-                                            GitHub Actions CI/CD.</span></li>
-
+                                <ul style="font-family:'Space Grotesk',sans-serif;list-style:none;padding:0;margin:14px 0 0 0;display:flex;flex-direction:column;gap:8px;font-size:.78rem;line-height:1.6;color:var(--on-sv)">
+                                    <li style="display:flex;gap:8px"><span style="color:var(--primary);font-weight:700;flex-shrink:0">&bull;</span><span><span class="kw">Architected</span> an interactive multi-modal AI storytelling platform powered by <span class="kw">React 19, TypeScript 5.8, and Gemini 2.5</span>, orchestrating dynamic CYOA branching trees, contextual visual art across <span class="kw">15 curated styles</span>, and synchronized multi-lingual TTS narration.</span></li>
+                                    <li style="display:flex;gap:8px"><span style="color:var(--primary);font-weight:700;flex-shrink:0">&bull;</span><span><span class="kw">Engineered</span> an integrated <span class="kw">Model Context Protocol (MCP 2024-11-05)</span> JSON-RPC 2.0 server exposing autonomous agent toolkits for <span class="kw">Claude Desktop, Cursor IDE, and Gemini ADK</span>.</span></li>
+                                    <li style="display:flex;gap:8px"><span style="color:var(--primary);font-weight:700;flex-shrink:0">&bull;</span><span><span class="kw">Implemented</span> zero-token client-side publishing pipelines including <span class="kw">EPUB 3.0 eBooks</span>, worker-accelerated <span class="kw">multi-theme PDF generation</span> via OffscreenCanvas, and <span class="kw">9:16 / 16:9 social video reel exports</span> with word-by-word karaoke subtitles.</span></li>
                                 </ul>
-
                             </div>
 
-                            <div
-                                style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;">
-
+                            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;">
                                 <div style="display:flex;flex-wrap:wrap;gap:4px">
-
-                                    <span class="pill-tag"
-                                        style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">React 19</span>
-
-                                    <span class="pill-tag"
-                                        style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">FastAPI</span>
-
-                                    <span class="pill-tag"
-                                        style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">Supabase</span>
-
-                                    <span class="pill-tag"
-                                        style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">TFLite</span>
-
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">React 19</span>
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">TypeScript</span>
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">MCP Server</span>
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">Gemini 2.5</span>
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">Web Audio API</span>
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">EPUB 3.0</span>
                                 </div>
-
                                 <div style="display:flex;gap:8px">
-
-                                    <a href="https://github.com/gaur-avvv/Bio-SentinelX" target="_blank"
+                                    <a href="https://github.com/gaur-avvv/AI-Story-Weaver" target="_blank"
                                         rel="noopener noreferrer" class="pill-tag nav-sound-link"
-                                        style="font-size:.76rem;padding:6px 14px;border-radius:9999px;font-weight:500;text-decoration:none">github
-                                        &#x2197;</a>
-
-                                    <a href="https://bio-sentinel-x.vercel.app" target="_blank"
-                                        rel="noopener noreferrer" class="nav-sound-link btn-sentinel-live"
-                                        style="font-size:.76rem;padding:6px 14px;border-radius:9999px;font-weight:500;text-decoration:none">Live
-                                        &#x2197;</a>
-
+                                        style="font-size:.76rem;padding:6px 14px;border-radius:9999px;font-weight:500;text-decoration:none">github &#x2197;</a>
+                                    <a href="https://ai-story-weaver-rosy.vercel.app/" target="_blank"
+                                        rel="noopener noreferrer" class="nav-sound-link btn-novella-live"
+                                        style="font-size:.76rem;padding:6px 14px;border-radius:9999px;font-weight:500;text-decoration:none">Live &#x2197;</a>
                                 </div>
-
                             </div>
-
                         </div>
 
                         <div class="md:col-span-5 flex items-center justify-center">
+                            <div class="project-img-wrapper reveal-container"
+                                style="width:100%;height:100%;min-height:180px;max-height:220px;overflow:hidden;border-radius:0.75rem;border:1px solid var(--outline);background:#140728;position:relative;">
+                                <!-- Base Layer (Darkened/Grayscale) -->
+                                <img src="novellaio.svg" alt="Novellaio AI Story Weaver" class="project-img base-layer"
+                                    style="width:100%;height:100%;object-fit:cover;display:block;">
+                                <!-- Reveal Layer (Full Color Spotlight) -->
+                                <div class="reveal-layer">
+                                    <img src="novellaio.svg" alt="Novellaio AI Story Weaver" class="project-img"
+                                        style="width:100%;height:100%;object-fit:cover;display:block;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
+                <!-- 2. AEGIS.AI -->
+                <div class="bento-card reveal-on-scroll project-card blueprint-grid rounded-2xl proj-aegis"
+                    style="overflow:hidden;transition:all 0.4s ease-in-out;">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6" style="padding:22px;">
+                        <div class="md:col-span-7 flex flex-col justify-between gap-4">
+                            <div>
+                                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+                                    <div>
+                                        <div style="font-family:'Alegreya',serif;font-style:italic;font-size:1.6rem;font-weight:800;color:var(--primary);letter-spacing:-0.01em;">
+                                            AEGIS.AI</div>
+                                        <div style="font-size:.68rem;color:var(--secondary);margin-top:2px">Open-Source Project &middot; Jul 2026 &ndash; Aug 2026</div>
+                                    </div>
+                                    <div>
+                                        <span class="award-badge"
+                                            style="background:rgba(6, 182, 212, 0.12);color:#06b6d4;font-weight:700;display:inline-block;padding:3px 10px;">Sub-100ms Inference</span>
+                                    </div>
+                                </div>
+
+                                <ul style="font-family:'Space Grotesk',sans-serif;list-style:none;padding:0;margin:14px 0 0 0;display:flex;flex-direction:column;gap:8px;font-size:.78rem;line-height:1.6;color:var(--on-sv)">
+                                    <li style="display:flex;gap:8px"><span style="color:var(--primary);font-weight:700;flex-shrink:0">&bull;</span><span><span class="kw">Architected</span> an enterprise-grade behavioral anomaly detection engine utilizing <span class="kw">PyTorch LSTM Autoencoders</span> and <span class="kw">Graph Neural Networks (GNN)</span>, achieving sub-100ms real-time inference latency (<span class="kw">24.5ms P95</span>).</span></li>
+                                    <li style="display:flex;gap:8px"><span style="color:var(--primary);font-weight:700;flex-shrink:0">&bull;</span><span><span class="kw">Engineered</span> a multi-class threat classifier with an ensemble architecture and <span class="kw">5-Fold TimeSeries Split validation</span>, securing <span class="kw">94.7% accuracy</span> and a <span class="kw">91.8% PR-AUC</span> on high-dimensional UEBA telemetry.</span></li>
+                                    <li style="display:flex;gap:8px"><span style="color:var(--primary);font-weight:700;flex-shrink:0">&bull;</span><span><span class="kw">Designed</span> a resilient <span class="kw">4-tier fallback backend architecture</span> for 99.9% availability, streaming real-time risk telemetry to a React SOC interface via <span class="kw">FastAPI, Redis, and WebSockets</span>.</span></li>
+                                </ul>
+                            </div>
+
+                            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;">
+                                <div style="display:flex;flex-wrap:wrap;gap:4px">
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">PyTorch</span>
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">GNN</span>
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">LSTM Autoencoder</span>
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">FastAPI</span>
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">Redis</span>
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">WebSockets</span>
+                                </div>
+                                <div style="display:flex;gap:8px">
+                                    <a href="https://github.com/gaur-avvv/Al-Powered-Behavioral-Anomaly-Detection" target="_blank"
+                                        rel="noopener noreferrer" class="pill-tag nav-sound-link"
+                                        style="font-size:.76rem;padding:6px 14px;border-radius:9999px;font-weight:500;text-decoration:none">github &#x2197;</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="md:col-span-5 flex items-center justify-center">
                             <div class="project-img-wrapper reveal-container"
                                 style="width:100%;height:100%;min-height:180px;max-height:220px;overflow:hidden;border-radius:0.75rem;border:1px solid var(--outline);background:#050a15;position:relative;">
-
                                 <!-- Base Layer (Darkened/Grayscale) -->
-
-                                <img src="bio-sentinel.png" alt="Bio-SentinelX" class="project-img base-layer"
+                                <img src="aegis-ai.svg" alt="AEGIS.AI Architecture" class="project-img base-layer"
                                     style="width:100%;height:100%;object-fit:cover;display:block;">
-
                                 <!-- Reveal Layer (Full Color Spotlight) -->
-
                                 <div class="reveal-layer">
-
-                                    <img src="bio-sentinel.png" alt="Bio-SentinelX" class="project-img"
+                                    <img src="aegis-ai.svg" alt="AEGIS.AI Architecture" class="project-img"
                                         style="width:100%;height:100%;object-fit:cover;display:block;">
-
                                 </div>
-
                             </div>
-
                         </div>
-
                     </div>
-
                 </div>
 
+                <!-- 3. Bio-SentinelX -->
+                <div class="bento-card reveal-on-scroll project-card blueprint-grid rounded-2xl proj-sentinel"
+                    style="overflow:hidden;transition:all 0.4s ease-in-out;">
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6" style="padding:22px;">
+                        <div class="md:col-span-7 flex flex-col justify-between gap-4">
+                            <div>
+                                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+                                    <div>
+                                        <div style="font-family:'Alegreya',serif;font-style:italic;font-size:1.6rem;font-weight:800;color:var(--primary);letter-spacing:-0.01em;">
+                                            Bio-SentinelX</div>
+                                        <div style="font-size:.68rem;color:var(--secondary);margin-top:2px">Capstone Research Project &middot; Aug 2025 &ndash; Dec 2025</div>
+                                    </div>
+                                    <div>
+                                        <span class="award-badge"
+                                            style="background:rgba(151, 69, 245, 0.12);color:#9745F5;font-weight:700;display:inline-block;padding:3px 10px;">Winner at NIT Durgapur Hackathon</span>
+                                    </div>
+                                </div>
 
+                                <ul style="font-family:'Space Grotesk',sans-serif;list-style:none;padding:0;margin:14px 0 0 0;display:flex;flex-direction:column;gap:8px;font-size:.78rem;line-height:1.6;color:var(--on-sv)">
+                                    <li style="display:flex;gap:8px"><span style="color:var(--primary);font-weight:700;flex-shrink:0">&bull;</span><span><span class="kw">Engineered</span> production-grade <span class="kw">Retrieval-Augmented Generation (RAG)</span> and automated agent workflows using <span class="kw">LangChain, ADK and Hugging Face</span> maintaining <span class="kw">99.9% system uptime</span> across 1,000+ daily vector queries.</span></li>
+                                    <li style="display:flex;gap:8px"><span style="color:var(--primary);font-weight:700;flex-shrink:0">&bull;</span><span><span class="kw">Architected</span> end-to-end <span class="kw">CI/CD pipelines using GitHub Actions</span> to automate containerization and deployment, reducing manual release cycles by <span class="kw">60%</span>.</span></li>
+                                    <li style="display:flex;gap:8px"><span style="color:var(--primary);font-weight:700;flex-shrink:0">&bull;</span><span><span class="kw">Developed</span> high-throughput model serving pipelines using <span class="kw">FastAPI and Docker</span>, orchestrating real-time model inference under <span class="kw">150ms response time</span>.</span></li>
+                                </ul>
+                            </div>
 
-                <!-- Arogya AI -->
+                            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;">
+                                <div style="display:flex;flex-wrap:wrap;gap:4px">
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">LangChain</span>
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">Hugging Face</span>
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">RAG</span>
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">FastAPI</span>
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">Docker</span>
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">GitHub Actions</span>
+                                </div>
+                                <div style="display:flex;gap:8px">
+                                    <a href="https://github.com/gaur-avvv/Bio-SentinelX" target="_blank"
+                                        rel="noopener noreferrer" class="pill-tag nav-sound-link"
+                                        style="font-size:.76rem;padding:6px 14px;border-radius:9999px;font-weight:500;text-decoration:none">github &#x2197;</a>
+                                    <a href="https://bio-sentinel-x.vercel.app" target="_blank"
+                                        rel="noopener noreferrer" class="nav-sound-link btn-sentinel-live"
+                                        style="font-size:.76rem;padding:6px 14px;border-radius:9999px;font-weight:500;text-decoration:none">Live &#x2197;</a>
+                                </div>
+                            </div>
+                        </div>
 
+                        <div class="md:col-span-5 flex items-center justify-center">
+                            <div class="project-img-wrapper reveal-container"
+                                style="width:100%;height:100%;min-height:180px;max-height:220px;overflow:hidden;border-radius:0.75rem;border:1px solid var(--outline);background:#0f0728;position:relative;">
+                                <!-- Base Layer (Darkened/Grayscale) -->
+                                <img src="bio-sentinel.svg" alt="Bio-SentinelX Architecture" class="project-img base-layer"
+                                    style="width:100%;height:100%;object-fit:cover;display:block;">
+                                <!-- Reveal Layer (Full Color Spotlight) -->
+                                <div class="reveal-layer">
+                                    <img src="bio-sentinel.svg" alt="Bio-SentinelX Architecture" class="project-img"
+                                        style="width:100%;height:100%;object-fit:cover;display:block;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Arogya AI -->
                 <div class="bento-card reveal-on-scroll project-card blueprint-grid rounded-2xl proj-arogya"
                     style="overflow:hidden;transition:all 0.4s ease-in-out;">
-
                     <div class="grid grid-cols-1 md:grid-cols-12 gap-6" style="padding:22px;">
-
                         <div class="md:col-span-7 flex flex-col justify-between gap-4">
-
                             <div>
-
-                                <div
-                                    style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
-
+                                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
                                     <div>
-
-                                        <div
-                                            style="font-family:'Alegreya',serif;font-style:italic;font-size:1.6rem;font-weight:800;color:var(--primary);letter-spacing:-0.01em;">
-
+                                        <div style="font-family:'Alegreya',serif;font-style:italic;font-size:1.6rem;font-weight:800;color:var(--primary);letter-spacing:-0.01em;">
                                             Arogya AI</div>
-
-                                        <div style="font-size:.68rem;color:var(--secondary);margin-top:2px">Research
-                                            Project &middot; Aug 2025 &ndash; Nov 2025</div>
-
+                                        <div style="font-size:.68rem;color:var(--secondary);margin-top:2px">Research Project &middot; Jan 2025 &ndash; Apr 2025</div>
                                     </div>
-
+                                    <div>
+                                        <span class="award-badge"
+                                            style="background:rgba(16, 185, 129, 0.12);color:#10b981;font-weight:700;display:inline-block;padding:3px 10px;">399 ICD Conditions</span>
+                                    </div>
                                 </div>
 
-                                <ul
-                                    style="font-family:'Space Grotesk',sans-serif;list-style:none;padding:0;margin:14px 0 0 0;display:flex;flex-direction:column;gap:8px;font-size:.78rem;line-height:1.6;color:var(--on-sv)">
-
-                                    <li style="display:flex;gap:8px"><span
-                                            style="color:var(--primary);font-weight:700;flex-shrink:0">&bull;</span><span><span
-                                                class="kw">Designed</span> a dual-engine AI architecture fusing a <span
-                                                class="kw">Random Forest classifier (99%+ accuracy</span>, 819 features,
-                                            SMOTE-balanced 4,201&ndash;20,748 samples) with <span class="kw">Gemini 2.5
-                                                Pro</span> for contextualised, multi-label prediction across <span
-                                                class="kw">399 ICD-mapped diseases</span>.</span></li>
-
-                                    <li style="display:flex;gap:8px"><span
-                                            style="color:var(--primary);font-weight:700;flex-shrink:0">&bull;</span><span><span
-                                                class="kw">Developed</span> an 807-dim <span class="kw">TF-IDF NLP
-                                                vectorisation</span> pipeline with high-precision cosine similarity
-                                            matching, incorporating <span class="kw">XAI/SHAP</span> explainability to
-                                            provide transparent insights into complex medical model predictions.</span>
-                                    </li>
-
-                                    <li style="display:flex;gap:8px"><span
-                                            style="color:var(--primary);font-weight:700;flex-shrink:0">&bull;</span><span><span
-                                                class="kw">Engineered</span> secure <span class="kw">RBAC</span>
-                                            practitioner and patient portals, implementing clinical safety guardrails
-                                            that automatically <span class="kw">mask low-confidence predictions</span>
-                                            to ensure patient data integrity.</span></li>
-
+                                <ul style="font-family:'Space Grotesk',sans-serif;list-style:none;padding:0;margin:14px 0 0 0;display:flex;flex-direction:column;gap:8px;font-size:.78rem;line-height:1.6;color:var(--on-sv)">
+                                    <li style="display:flex;gap:8px"><span style="color:var(--primary);font-weight:700;flex-shrink:0">&bull;</span><span><span class="kw">Designed</span> a dual-engine architecture for multi-label disease prediction using <span class="kw">Python, Scikit-learn</span>, incorporating automated testing frameworks via <span class="kw">PyTest</span> to validate classifier robustness across <span class="kw">399 ICD-mapped conditions</span>.</span></li>
+                                    <li style="display:flex;gap:8px"><span style="color:var(--primary);font-weight:700;flex-shrink:0">&bull;</span><span><span class="kw">Developed</span> an 807-dimension <span class="kw">TF-IDF NLP vectorization pipeline</span> with high-precision cosine similarity matching, maintaining <span class="kw">98%+ prediction accuracy</span> under peak query loads.</span></li>
+                                    <li style="display:flex;gap:8px"><span style="color:var(--primary);font-weight:700;flex-shrink:0">&bull;</span><span><span class="kw">Engineered</span> secure <span class="kw">Role-Based Access Control (RBAC)</span> practitioner portals with integrated security checks, enforcing data privacy compliance for <span class="kw">500+ simulated clinical records</span>.</span></li>
                                 </ul>
-
                             </div>
 
-                            <div
-                                style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;">
-
+                            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;">
                                 <div style="display:flex;flex-wrap:wrap;gap:4px">
-
-                                    <span class="pill-tag"
-                                        style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">Scikit-learn</span>
-
-                                    <span class="pill-tag"
-                                        style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">Gemini 2.5
-                                        Pro</span>
-
-                                    <span class="pill-tag"
-                                        style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">SHAP</span>
-
-                                    <span class="pill-tag"
-                                        style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">SMOTE</span>
-
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">Python</span>
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">Scikit-learn</span>
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">PyTest</span>
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">TF-IDF NLP</span>
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">Cosine Similarity</span>
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">RBAC</span>
                                 </div>
-
                                 <div style="display:flex;gap:8px">
-
                                     <a href="https://github.com/gaur-avvv/Arogya-AI" target="_blank"
                                         rel="noopener noreferrer" class="pill-tag nav-sound-link"
-                                        style="font-size:.76rem;padding:6px 14px;border-radius:9999px;font-weight:500;text-decoration:none">github
-                                        &#x2197;</a>
-
+                                        style="font-size:.76rem;padding:6px 14px;border-radius:9999px;font-weight:500;text-decoration:none">github &#x2197;</a>
                                     <a href="https://arogya-ai-mu.vercel.app" target="_blank" rel="noopener noreferrer"
                                         class="nav-sound-link btn-arogya-live"
-                                        style="font-size:.76rem;padding:6px 14px;border-radius:9999px;font-weight:500;text-decoration:none">Live
-                                        &#x2197;</a>
-
+                                        style="font-size:.76rem;padding:6px 14px;border-radius:9999px;font-weight:500;text-decoration:none">Live &#x2197;</a>
                                 </div>
-
                             </div>
-
                         </div>
 
                         <div class="md:col-span-5 flex items-center justify-center">
-
                             <div class="project-img-wrapper reveal-container"
-                                style="width:100%;height:100%;min-height:180px;max-height:220px;overflow:hidden;border-radius:0.75rem;border:1px solid var(--outline);background:#0a1410;position:relative;">
-
+                                style="width:100%;height:100%;min-height:180px;max-height:220px;overflow:hidden;border-radius:0.75rem;border:1px solid var(--outline);background:#041a14;position:relative;">
                                 <!-- Base Layer (Darkened/Grayscale) -->
-
-                                <img src="arogya-ai.png" alt="Arogya AI" class="project-img base-layer"
+                                <img src="arogya-ai.svg" alt="Arogya AI Architecture" class="project-img base-layer"
                                     style="width:100%;height:100%;object-fit:cover;display:block;">
-
                                 <!-- Reveal Layer (Full Color Spotlight) -->
-
                                 <div class="reveal-layer">
-
-                                    <img src="arogya-ai.png" alt="Arogya AI" class="project-img"
+                                    <img src="arogya-ai.svg" alt="Arogya AI Architecture" class="project-img"
                                         style="width:100%;height:100%;object-fit:cover;display:block;">
-
                                 </div>
-
                             </div>
-
                         </div>
-
                     </div>
-
                 </div>
 
-
-
-                <!-- ShakeAlert -->
-
+                <!-- 5. ShakeAlert -->
                 <div class="bento-card reveal-on-scroll project-card blueprint-grid rounded-2xl proj-shake"
                     style="overflow:hidden;transition:all 0.4s ease-in-out;">
-
                     <div class="grid grid-cols-1 md:grid-cols-12 gap-6" style="padding:22px;">
-
                         <div class="md:col-span-7 flex flex-col justify-between gap-4">
-
                             <div>
-
-                                <div
-                                    style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
-
+                                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
                                     <div>
-
-                                        <div
-                                            style="font-family:'Alegreya',serif;font-style:italic;font-size:1.6rem;font-weight:800;color:var(--primary);letter-spacing:-0.01em;">
-
+                                        <div style="font-family:'Alegreya',serif;font-style:italic;font-size:1.6rem;font-weight:800;color:var(--primary);letter-spacing:-0.01em;">
                                             ShakeAlert</div>
-
-                                        <div style="font-size:.68rem;color:var(--secondary);margin-top:2px">CDMM VIT
-                                            Internship &middot; May 2025 &ndash; Jul 2025</div>
-
+                                        <div style="font-size:.68rem;color:var(--secondary);margin-top:2px">CDMM Research &middot; May 2025 &ndash; Jul 2025</div>
                                     </div>
-
+                                    <div>
+                                        <span class="award-badge"
+                                            style="background:rgba(239, 68, 68, 0.12);color:#ef4444;font-weight:700;display:inline-block;padding:3px 10px;">25% Accuracy Boost</span>
+                                    </div>
                                 </div>
 
-                                <ul
-                                    style="font-family:'Space Grotesk',sans-serif;list-style:none;padding:0;margin:14px 0 0 0;display:flex;flex-direction:column;gap:8px;font-size:.78rem;line-height:1.6;color:var(--on-sv)">
-
-                                    <li style="display:flex;gap:8px"><span
-                                            style="color:var(--primary);font-weight:700;flex-shrink:0">&bull;</span><span><span
-                                                class="kw">Built</span> a full-stack <span class="kw">earthquake early
-                                                warning system</span> for India &mdash; low-latency seismic telemetry
-                                            parsing with real-time <span class="kw">Azure Maps</span> coordinate
-                                            dispatch and alerting.</span></li>
-
-                                    <li style="display:flex;gap:8px"><span
-                                            style="color:var(--primary);font-weight:700;flex-shrink:0">&bull;</span><span><span
-                                                class="kw">Integrated</span> <span class="kw">Firebase Firestore</span>
-                                            streaming pipelines with <span class="kw">Pandas</span>-based signal anomaly
-                                            identification against live seismic sensor feeds from India's NDMA
-                                            network.</span></li>
-
-                                    <li style="display:flex;gap:8px"><span
-                                            style="color:var(--primary);font-weight:700;flex-shrink:0">&bull;</span><span><span
-                                                class="kw">Implemented</span> <span class="kw">Python Seismology
-                                                APIs</span> to classify P-wave and S-wave arrivals, enabling sub-second
-                                            alert dispatch to potentially affected regions.</span></li>
-
+                                <ul style="font-family:'Space Grotesk',sans-serif;list-style:none;padding:0;margin:14px 0 0 0;display:flex;flex-direction:column;gap:8px;font-size:.78rem;line-height:1.6;color:var(--on-sv)">
+                                    <li style="display:flex;gap:8px"><span style="color:var(--primary);font-weight:700;flex-shrink:0">&bull;</span><span><span class="kw">Built</span> a full-stack earthquake early warning platform for India &mdash; low-latency seismic telemetry parsing with real-time <span class="kw">Azure Maps</span> coordinate dispatch and alerting.</span></li>
+                                    <li style="display:flex;gap:8px"><span style="color:var(--primary);font-weight:700;flex-shrink:0">&bull;</span><span><span class="kw">Integrated</span> <span class="kw">Firebase Firestore</span> streaming pipelines with <span class="kw">Pandas</span>-based signal anomaly identification against live seismic sensor feeds from India's NDMA network.</span></li>
+                                    <li style="display:flex;gap:8px"><span style="color:var(--primary);font-weight:700;flex-shrink:0">&bull;</span><span><span class="kw">Implemented</span> <span class="kw">Python Seismology APIs</span> to classify P-wave and S-wave arrivals, enabling sub-second alert dispatch to potentially affected regions.</span></li>
                                 </ul>
-
                             </div>
 
-                            <div
-                                style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;">
-
+                            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:8px;">
                                 <div style="display:flex;flex-wrap:wrap;gap:4px">
-
-                                    <span class="pill-tag"
-                                        style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">Firebase</span>
-
-                                    <span class="pill-tag"
-                                        style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">Azure Maps</span>
-
-                                    <span class="pill-tag"
-                                        style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">Pandas</span>
-
-                                    <span class="pill-tag"
-                                        style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">Python</span>
-
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">Firebase</span>
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">Azure Maps</span>
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">Pandas</span>
+                                    <span class="pill-tag" style="padding:2px 8px;font-size:.62rem;border-radius:.375rem">Python</span>
                                 </div>
-
                                 <div style="display:flex;gap:8px">
-
                                     <a href="https://github.com/rohit29032005/detectordemo" target="_blank"
                                         rel="noopener noreferrer" class="pill-tag nav-sound-link"
-                                        style="font-size:.76rem;padding:6px 14px;border-radius:9999px;font-weight:500;text-decoration:none">github
-                                        &#x2197;</a>
-
+                                        style="font-size:.76rem;padding:6px 14px;border-radius:9999px;font-weight:500;text-decoration:none">github &#x2197;</a>
                                     <a href="https://detectordemo.vercel.app" target="_blank" rel="noopener noreferrer"
                                         class="nav-sound-link btn-shake-live"
-                                        style="font-size:.76rem;padding:6px 14px;border-radius:9999px;font-weight:500;text-decoration:none">Live
-                                        &#x2197;</a>
-
+                                        style="font-size:.76rem;padding:6px 14px;border-radius:9999px;font-weight:500;text-decoration:none">Live &#x2197;</a>
                                 </div>
-
                             </div>
-
                         </div>
 
                         <div class="md:col-span-5 flex items-center justify-center">
-
                             <div class="project-img-wrapper reveal-container"
-                                style="width:100%;height:100%;min-height:180px;max-height:220px;overflow:hidden;border-radius:0.75rem;border:1px solid var(--outline);background:#120505;position:relative;">
-
+                                style="width:100%;height:100%;min-height:180px;max-height:220px;overflow:hidden;border-radius:0.75rem;border:1px solid var(--outline);background:#1f0a0a;position:relative;">
                                 <!-- Base Layer (Darkened/Grayscale) -->
-
-                                <img src="shake-alert.png" alt="ShakeAlert" class="project-img base-layer"
+                                <img src="shake-alert.svg" alt="ShakeAlert Architecture" class="project-img base-layer"
                                     style="width:100%;height:100%;object-fit:cover;display:block;">
-
                                 <!-- Reveal Layer (Full Color Spotlight) -->
-
                                 <div class="reveal-layer">
-
-                                    <img src="shake-alert.png" alt="ShakeAlert" class="project-img"
+                                    <img src="shake-alert.svg" alt="ShakeAlert Architecture" class="project-img"
                                         style="width:100%;height:100%;object-fit:cover;display:block;">
-
                                 </div>
-
                             </div>
-
                         </div>
-
                     </div>
-
                 </div>
 
-
-
             </div>
-
         </section>
 
 
@@ -1510,67 +1451,106 @@
                 style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.45rem;color:var(--primary);display:flex;align-items:center;gap:12px;margin-bottom:20px">
                 Experience <span class="section-rule"></span></h3>
             <div style="display:flex;flex-direction:column;gap:28px">
+                <!-- 1. Amazon ML Summer School -->
                 <div class="reveal-on-scroll"
                     style="position:relative;padding-left:28px;border-left:1px solid var(--outline)">
                     <div
-                        style="position:absolute;left:-5px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--primary)">
+                        style="position:absolute;left:-5px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--brand)">
+                    </div>
+                    <div
+                        style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;margin-bottom:4px">
+                        <div
+                            style="font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:600;color:var(--primary)">
+                            Mentee &middot; Amazon ML Summer School</div>
+                        <div style="font-size:.68rem;font-family:monospace;color:var(--secondary)">Jul 2026 &mdash; Aug 2026</div>
+                    </div>
+                    <div
+                        style="font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--primary);opacity:.65;margin-bottom:6px">
+                        Amazon Science &middot; Remote</div>
+                    <ul style="font-size:.72rem;line-height:1.6;color:var(--on-sv);margin:0;padding-left:16px;display:flex;flex-direction:column;gap:4px;">
+                        <li>Selected into an elite group of ~3,000 mentees out of 1.4 Lakh national applicants (~2% acceptance rate) by clearing competitive multi-stage assessments in data structures, algorithms, and statistical aptitude.</li>
+                        <li>Completed advanced training modules led by Amazon Principal Scientists across 80+ hours of curriculum across Deep Neural Networks, Sequence Modeling (LSTMs/Transformers), Probabilistic Graphical Models, and Causal Inference.</li>
+                        <li>Validated machine learning competency via rigorous evaluations, mastering core optimization functions (Backpropagation, Gradient Descent), evaluation strategies (Bias-Variance tradeoff, PR-AUC), and production scaling constraints.</li>
+                    </ul>
+                </div>
+
+                <!-- 2. CDMM VIT Vellore -->
+                <div class="reveal-on-scroll"
+                    style="position:relative;padding-left:28px;border-left:1px solid var(--outline)">
+                    <div
+                        style="position:absolute;left:-5px;top:4px;width:10px;height:10px;border-radius:50%;border:1px solid var(--outline);background:var(--bg)">
+                    </div>
+                    <div
+                        style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;margin-bottom:4px">
+                        <div
+                            style="font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:600;color:var(--primary)">
+                            Research Intern</div>
+                        <div style="font-size:.68rem;font-family:monospace;color:var(--secondary)">May 2025 &mdash; Jul 2025</div>
+                    </div>
+                    <div
+                        style="font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--primary);opacity:.65;margin-bottom:6px">
+                        Center Of Disaster Management &amp; Mitigation (CDMM) &middot; VIT Vellore</div>
+                    <ul style="font-size:.72rem;line-height:1.6;color:var(--on-sv);margin:0;padding-left:16px;display:flex;flex-direction:column;gap:4px;">
+                        <li>Architected a production-grade earthquake early-warning analytics platform, engineering an asynchronous data pipeline that eliminated manual geospatial assessment overhead.</li>
+                        <li>Processed complex seismic signal datasets with automated preprocessing workflows, boosting trigger classification accuracy by 25% while mitigating false alarm rates.</li>
+                        <li>Integrated 5+ disparate data ingestion feeds into a centralized dashboard architecture, refactoring backend services to seamlessly scale under shifting project requirements.</li>
+                    </ul>
+                </div>
+
+                <!-- 3. VIT GeoSpatial Club -->
+                <div class="reveal-on-scroll"
+                    style="position:relative;padding-left:28px;border-left:1px solid var(--outline)">
+                    <div
+                        style="position:absolute;left:-5px;top:4px;width:10px;height:10px;border-radius:50%;border:1px solid var(--outline);background:var(--bg)">
                     </div>
                     <div
                         style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;margin-bottom:4px">
                         <div
                             style="font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:600;color:var(--primary)">
                             Technical Head</div>
-                        <div style="font-size:.68rem;font-family:monospace;color:var(--secondary)">Mar 2025 &mdash; Jan
-                            2026</div>
+                        <div style="font-size:.68rem;font-family:monospace;color:var(--secondary)">Mar 2025 &mdash; Mar 2026</div>
                     </div>
                     <div
                         style="font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--primary);opacity:.65;margin-bottom:6px">
-                        GeoSpatial Club &middot; VIT Vellore</div>
-                    <p style="font-size:.72rem;line-height:1.6;color:var(--on-sv);margin:0">Supervised technical
-                        development for VIT's mapping society with 100+ members. Led and mentored a team of 15+
-                        developers, delivered workshops in Remote Sensing, and orchestrated <strong
-                            style="color:var(--on-surface)">MapQuest &ndash; The GIS Treasure Hunt</strong> (Sept 2025)
-                        as the club's flagship event.</p>
+                        VIT GeoSpatial Club &middot; VIT Vellore</div>
+                    <ul style="font-size:.72rem;line-height:1.6;color:var(--on-sv);margin:0;padding-left:16px;display:flex;flex-direction:column;gap:4px;">
+                        <li>Directed technical operations for the "MapQuest" GIS treasure hunt during graVITas 2025, coordinating a core team to manage logistics for 100+ participants and a ₹9,000 prize pool.</li>
+                        <li>Spearheaded collaborative workflows as Technical Head, overseeing the planning of 5+ technical workshops and mentoring 20+ junior members in advanced geospatial research and tool utilization.</li>
+                        <li>Coordinated strategic event initiatives and cross-departmental logistics during the club's flagship activities, resulting in a 20% increase in overall project submission speed and engagement.</li>
+                    </ul>
                 </div>
-                <div class="reveal-on-scroll"
-                    style="position:relative;padding-left:28px;border-left:1px solid var(--outline)">
-                    <div
-                        style="position:absolute;left:-5px;top:4px;width:10px;height:10px;border-radius:50%;border:1px solid var(--outline);background:var(--bg)">
+            </div>
+        </section>
+
+                <!-- EDUCATION -->
+        <section style="margin-bottom:56px" id="education">
+            <h3
+                style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.45rem;color:var(--primary);display:flex;align-items:center;gap:12px;margin-bottom:20px">
+                Education <span class="section-rule"></span></h3>
+            <div class="bento-card reveal-on-scroll rounded-2xl" style="padding:22px;">
+                <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;margin-bottom:6px;">
+                    <div>
+                        <div style="font-family:'Outfit',sans-serif;font-size:1rem;font-weight:700;color:var(--primary);">
+                            B.Tech in Computer Science and Engineering
+                        </div>
+                        <div style="font-size:0.75rem;color:var(--secondary);margin-top:2px;">
+                            Vellore Institute of Technology (VIT) &middot; Vellore, India
+                        </div>
                     </div>
-                    <div
-                        style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;margin-bottom:4px">
-                        <div
-                            style="font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:600;color:var(--primary)">
-                            Software Development Intern</div>
-                        <div style="font-size:.68rem;font-family:monospace;color:var(--secondary)">May 2025 &mdash; Jul
-                            2025</div>
+                    <div style="display:flex;align-items:center;gap:10px;margin-top:4px;">
+                        <span class="award-badge" style="background:rgba(151,69,245,0.12);color:var(--brand);font-weight:700;">8.10 / 10 CGPA</span>
+                        <span style="font-size:0.7rem;font-family:monospace;color:var(--secondary);">Class of 2027</span>
                     </div>
-                    <div
-                        style="font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--primary);opacity:.65;margin-bottom:6px">
-                        CDMM &middot; VIT Vellore</div>
-                    <p style="font-size:.72rem;line-height:1.6;color:var(--on-sv);margin:0">Developed <strong
-                            style="color:var(--on-surface)">ShakeAlert</strong> &mdash; a full-stack, scalable
-                        earthquake early warning system for India. Built telemetry parsing pipelines and Pandas-based
-                        signal anomaly identification from live seismic feeds.</p>
                 </div>
-                <div class="reveal-on-scroll"
-                    style="position:relative;padding-left:28px;border-left:1px solid var(--outline)">
-                    <div
-                        style="position:absolute;left:-5px;top:4px;width:10px;height:10px;border-radius:50%;border:1px solid var(--outline);background:var(--bg)">
-                    </div>
-                    <div
-                        style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;margin-bottom:4px">
-                        <div
-                            style="font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:600;color:var(--primary)">
-                            Open Source Contributor</div>
-                        <div style="font-size:.68rem;font-family:monospace;color:var(--secondary)">Active</div>
-                    </div>
-                    <div
-                        style="font-size:.68rem;text-transform:uppercase;letter-spacing:.06em;color:var(--primary);opacity:.65;margin-bottom:6px">
-                        roadmap.sh</div>
-                    <p style="font-size:.72rem;line-height:1.6;color:var(--on-sv);margin:0">Contributing to
-                        community-driven educational resources for software engineering. Developed and refined technical
-                        roadmaps for ML and Full-Stack domains.</p>
+
+                <div style="display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;">
+                    <span class="pill-tag" style="padding:3px 10px;font-size:0.7rem;border-radius:0.375rem;border-color:var(--brand);"><strong style="color:var(--brand);">VITEEE Rank 19</strong> (Top 0.1% nationwide)</span>
+                    <span class="pill-tag" style="padding:3px 10px;font-size:0.7rem;border-radius:0.375rem;">Technical Head &mdash; GeoSpatial Club</span>
+                    <span class="pill-tag" style="padding:3px 10px;font-size:0.7rem;border-radius:0.375rem;">200+ DSA &amp; SQL Problems Solved</span>
+                </div>
+
+                <div style="font-size:0.72rem;color:var(--on-sv);line-height:1.6;border-top:1px solid var(--outline);padding-top:10px;margin-top:10px;">
+                    <strong style="color:var(--primary);">Key Coursework:</strong> Data Structures &amp; Algorithms, Object-Oriented Programming, Operating Systems, Database Management Systems, Computer Networks, Machine Learning, Artificial Intelligence.
                 </div>
             </div>
         </section>
@@ -1596,59 +1576,37 @@
                 style="font-family:'Playfair Display',serif;font-style:italic;font-size:1.45rem;color:var(--primary);display:flex;align-items:center;gap:12px;margin-bottom:20px">
                 Skills <span class="section-rule"></span></h3>
             <div style="display:flex;flex-direction:column;gap:24px">
-                <!-- 1. ML / AI / LLM (Full Width) -->
+                <!-- 1. Hard Skills: Machine Learning & Generative AI -->
                 <div class="reveal-on-scroll">
                     <div
                         style="font-size:.62rem;text-transform:uppercase;letter-spacing:.15em;color:var(--secondary);border-left:2px solid var(--brand);padding-left:8px;margin-bottom:12px;display:inline-flex;align-items:center;gap:6px;line-height:1">
                         <span class="material-symbols-outlined"
                             style="font-size:14px;color:var(--brand);line-height:1;display:inline-block;vertical-align:middle">psychology</span>
-                        <span style="display:inline-block;vertical-align:middle">ML / AI / LLM</span>
+                        <span style="display:inline-block;vertical-align:middle">Machine Learning &amp; Generative AI</span>
                     </div>
                     <div style="display:flex;flex-wrap:wrap;gap:6px">
                         <span id="anchor-pytorch" class="pill-tag skill-anchor"
                             style="--anchor-name:--anc-pytorch;padding:4px 10px;font-size:.7rem;border-radius:.375rem"
                             popovertarget="tip-pytorch" popovertargetaction="show">PyTorch</span>
-                        <span class="pill-tag"
-                            style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">TensorFlow/Keras</span>
-                        <span class="pill-tag"
-                            style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Scikit-learn</span>
-                        <span class="pill-tag"
-                            style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">XGBoost</span>
-                        <span class="pill-tag"
-                            style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">SMOTE</span>
-                        <span class="pill-tag"
-                            style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">SHAP</span>
+                        <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">TensorFlow</span>
+                        <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Scikit-learn</span>
                         <span id="anchor-langchain" class="pill-tag skill-anchor"
                             style="--anchor-name:--anc-langchain;padding:4px 10px;font-size:.7rem;border-radius:.375rem"
                             popovertarget="tip-langchain" popovertargetaction="show">LangChain</span>
-                        <span class="pill-tag"
-                            style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">LlamaIndex</span>
-                        <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Hugging
-                            Face</span>
+                        <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Hugging Face</span>
                         <span id="anchor-rag" class="pill-tag skill-anchor"
                             style="--anchor-name:--anc-rag;padding:4px 10px;font-size:.7rem;border-radius:.375rem"
                             popovertarget="tip-rag" popovertargetaction="show">RAG</span>
-                        <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Prompt
-                            Engineering</span>
-                        <span id="anchor-lora" class="pill-tag skill-anchor"
-                            style="--anchor-name:--anc-lora;padding:4px 10px;font-size:.7rem;border-radius:.375rem"
-                            popovertarget="tip-lora" popovertargetaction="show">LoRA/PEFT</span>
-                        <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Agentic
-                            AI</span>
+                        <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Agentic AI</span>
+                        <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Deep Neural Networks</span>
+                        <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Graph Neural Networks (GNN)</span>
+                        <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">LSTMs / Transformers</span>
+                        <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Probabilistic Graphical Models</span>
+                        <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Causal Inference</span>
+                        <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">SHAP / XAI</span>
                         <span id="anchor-tflite" class="pill-tag skill-anchor"
                             style="--anchor-name:--anc-tflite;padding:4px 10px;font-size:.7rem;border-radius:.375rem"
                             popovertarget="tip-tflite" popovertargetaction="show">TFLite</span>
-                        <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Supabase
-                            pgvector</span>
-                        <span id="anchor-faiss" class="pill-tag skill-anchor"
-                            style="--anchor-name:--anc-faiss;padding:4px 10px;font-size:.7rem;border-radius:.375rem"
-                            popovertarget="tip-faiss" popovertargetaction="show">FAISS</span>
-                        <span class="pill-tag"
-                            style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">BERT</span>
-                        <span class="pill-tag"
-                            style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Transformers</span>
-                        <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Hybrid
-                            Retrieval</span>
                     </div>
                 </div>
 
@@ -1656,148 +1614,81 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <!-- Left Column -->
                     <div style="display:flex;flex-direction:column;gap:24px">
-                        <!-- MLOps / Cloud / Stack -->
+                        <!-- DevOps & MLOps -->
                         <div class="reveal-on-scroll">
                             <div
                                 style="font-size:.62rem;text-transform:uppercase;letter-spacing:.15em;color:var(--secondary);border-left:2px solid var(--brand);padding-left:8px;margin-bottom:12px;display:inline-flex;align-items:center;gap:6px;line-height:1">
                                 <span class="material-symbols-outlined"
                                     style="font-size:14px;color:var(--brand);line-height:1;display:inline-block;vertical-align:middle">cloud_sync</span>
-                                <span style="display:inline-block;vertical-align:middle">MLOps / Cloud / Stack</span>
+                                <span style="display:inline-block;vertical-align:middle">DevOps &amp; MLOps</span>
                             </div>
                             <div style="display:flex;flex-wrap:wrap;gap:6px">
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Docker</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Kafka</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Redis</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">FastAPI</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">GitHub Actions
-                                    CI/CD</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">AWS (EC2, S3,
-                                    Lambda)</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">GCP</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Railway</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Vercel</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Docker</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Kubernetes</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">GitHub Actions CI/CD</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Terraform</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Data Pipelines</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">AWS (EC2, S3, Lambda)</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">GCP (ACE)</span>
                             </div>
                         </div>
 
-                        <!-- Field of Interest -->
+                        <!-- Technical Skills & Languages -->
                         <div class="reveal-on-scroll">
                             <div
                                 style="font-size:.62rem;text-transform:uppercase;letter-spacing:.15em;color:var(--secondary);border-left:2px solid var(--brand);padding-left:8px;margin-bottom:12px;display:inline-flex;align-items:center;gap:6px;line-height:1">
                                 <span class="material-symbols-outlined"
-                                    style="font-size:14px;color:var(--brand);line-height:1;display:inline-block;vertical-align:middle">terminal</span>
-                                <span style="display:inline-block;vertical-align:middle">Field of Interest</span>
+                                    style="font-size:14px;color:var(--brand);line-height:1;display:inline-block;vertical-align:middle">code</span>
+                                <span style="display:inline-block;vertical-align:middle">Languages &amp; Frameworks</span>
                             </div>
                             <div style="display:flex;flex-wrap:wrap;gap:6px">
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">OS</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Linux</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Ubuntu</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Debian</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Arch Linux</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Kali Linux</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">WSL</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">PowerShell</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Sh</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Git Bash</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Windows
-                                    Terminal</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Command Prompt</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Bash</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Python</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Java</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">C/C++</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">SQL</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">TypeScript</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">FastAPI</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">React</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Linux / Bash</span>
                             </div>
                         </div>
                     </div>
 
                     <!-- Right Column -->
                     <div style="display:flex;flex-direction:column;gap:24px">
-                        <!-- Languages & Databases -->
+                        <!-- Databases & Storage -->
                         <div class="reveal-on-scroll">
                             <div
                                 style="font-size:.62rem;text-transform:uppercase;letter-spacing:.15em;color:var(--secondary);border-left:2px solid var(--brand);padding-left:8px;margin-bottom:12px;display:inline-flex;align-items:center;gap:6px;line-height:1">
                                 <span class="material-symbols-outlined"
                                     style="font-size:14px;color:var(--brand);line-height:1;display:inline-block;vertical-align:middle">database</span>
-                                <span style="display:inline-block;vertical-align:middle">Languages &amp;
-                                    Databases</span>
+                                <span style="display:inline-block;vertical-align:middle">Databases &amp; Streaming</span>
                             </div>
                             <div style="display:flex;flex-wrap:wrap;gap:6px">
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">SQLite</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">DynamoDB</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Firebase</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">MySQL</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Netlify</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Google Cloud</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Python</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">TypeScript/JS</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Java</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">C/C++</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">SQL</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Bash</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">FrontEnd</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">HTML</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">CSS</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Javascript</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Backend</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Redis</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Kafka</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">DynamoDB</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">MySQL</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Supabase</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">pgvector</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Firebase</span>
                             </div>
                         </div>
 
-                        <!-- Professional Skills -->
+                        <!-- Soft Skills & Leadership -->
                         <div class="reveal-on-scroll">
                             <div
                                 style="font-size:.62rem;text-transform:uppercase;letter-spacing:.15em;color:var(--secondary);border-left:2px solid var(--brand);padding-left:8px;margin-bottom:12px;display:inline-flex;align-items:center;gap:6px;line-height:1">
                                 <span class="material-symbols-outlined"
                                     style="font-size:14px;color:var(--brand);line-height:1;display:inline-block;vertical-align:middle">groups</span>
-                                <span style="display:inline-block;vertical-align:middle">Professional Skills</span>
+                                <span style="display:inline-block;vertical-align:middle">Leadership &amp; Collaboration</span>
                             </div>
                             <div style="display:flex;flex-wrap:wrap;gap:6px">
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Problem
-                                    Solving</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Cross-functional
-                                    Collaboration</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Agile
-                                    Methodology</span>
-                                <span class="pill-tag"
-                                    style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Technical
-                                    Mentorship</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Technical Leadership</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Cross-Functional Collaboration</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Mentoring</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Analytical Problem Solving</span>
+                                <span class="pill-tag" style="padding:4px 10px;font-size:.7rem;border-radius:.375rem">Strategic Event Coordination</span>
                             </div>
                         </div>
                     </div>
@@ -1816,14 +1707,36 @@
                     <div>
                         <div
                             style="font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:600;color:var(--primary)">
-                            IIC NIT Durgapur Ideathon 2026</div>
-                        <div style="font-size:.7rem;color:var(--on-sv);margin-top:2px">Bio-SentinelX &mdash; Disease
-                            prediction &amp; analysis platform</div>
+                            Amazon ML Summer School 2026</div>
+                        <div style="font-size:.7rem;color:var(--on-sv);margin-top:2px">Amazon Science &middot; Selected in Top ~2% (~3,000 / 1.4 Lakh applicants) nationwide</div>
                     </div>
                     <div style="display:flex;align-items:center;gap:8px;flex-shrink:0"><span class="award-badge"
-                            style="background:rgba(151, 69, 245, 0.12);color:#9745F5">1st Place &middot;
-                            9.5/10</span><span style="font-size:.65rem;font-family:monospace;color:var(--secondary)">May
-                            2026</span></div>
+                            style="background:rgba(151, 69, 245, 0.12);color:#9745F5">Top ~2% &middot; National Cohort</span><span
+                            style="font-size:.65rem;font-family:monospace;color:var(--secondary)">Aug 2026</span></div>
+                </div>
+                <div class="bento-card reveal-on-scroll rounded-xl"
+                    style="padding:14px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+                    <div>
+                        <div
+                            style="font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:600;color:var(--primary)">
+                            VITEEE Rank 19 (Top 0.1%)</div>
+                        <div style="font-size:.7rem;color:var(--on-sv);margin-top:2px">Vellore Institute of Technology &middot; National Engineering Entrance Examination</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0"><span class="award-badge"
+                            style="background:rgba(151, 69, 245, 0.12);color:#9745F5">Rank 19</span><span
+                            style="font-size:.65rem;font-family:monospace;color:var(--secondary)">VIT</span></div>
+                </div>
+                <div class="bento-card reveal-on-scroll rounded-xl"
+                    style="padding:14px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
+                    <div>
+                        <div
+                            style="font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:600;color:var(--primary)">
+                            IIC NIT Durgapur Ideathon 2026</div>
+                        <div style="font-size:.7rem;color:var(--on-sv);margin-top:2px">Bio-SentinelX &mdash; Capstone RAG &amp; Biomedical Platform</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0"><span class="award-badge"
+                            style="background:rgba(151, 69, 245, 0.12);color:#9745F5">1st Place &middot; 9.5/10</span><span
+                            style="font-size:.65rem;font-family:monospace;color:var(--secondary)">May 2026</span></div>
                 </div>
                 <div class="bento-card reveal-on-scroll rounded-xl"
                     style="padding:14px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
@@ -1831,8 +1744,7 @@
                         <div
                             style="font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:600;color:var(--primary)">
                             Anveshana 3.0 National Challenge</div>
-                        <div style="font-size:.7rem;color:var(--on-sv);margin-top:2px">BMSIT&amp;M, Bangalore &middot;
-                            Top 50 nationwide</div>
+                        <div style="font-size:.7rem;color:var(--on-sv);margin-top:2px">BMSIT&amp;M, Bangalore &middot; Top 50 nationwide</div>
                     </div>
                     <div style="display:flex;align-items:center;gap:8px;flex-shrink:0"><span class="award-badge"
                             style="background:rgba(151, 69, 245, 0.12);color:#9745F5">Grand Finalist</span><span
@@ -1844,8 +1756,7 @@
                         <div
                             style="font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:600;color:var(--primary)">
                             India Innovates 2026</div>
-                        <div style="font-size:.7rem;color:var(--on-sv);margin-top:2px">Municipal Corp of Delhi &middot;
-                            Bharat Mandapam, New Delhi</div>
+                        <div style="font-size:.7rem;color:var(--on-sv);margin-top:2px">Municipal Corp of Delhi &middot; Bharat Mandapam, New Delhi</div>
                     </div>
                     <div style="display:flex;align-items:center;gap:8px;flex-shrink:0"><span class="award-badge"
                             style="background:rgba(151, 69, 245, 0.12);color:#9745F5">Grand Finalist</span><span
@@ -1857,26 +1768,11 @@
                         <div
                             style="font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:600;color:var(--primary)">
                             ET Gen AI Hackathon</div>
-                        <div style="font-size:.7rem;color:var(--on-sv);margin-top:2px">Economic Times &middot; Top Teams
-                            Nationwide</div>
+                        <div style="font-size:.7rem;color:var(--on-sv);margin-top:2px">Economic Times &middot; Top Teams Nationwide</div>
                     </div>
                     <div style="display:flex;align-items:center;gap:8px;flex-shrink:0"><span class="award-badge"
                             style="background:rgba(151, 69, 245, 0.12);color:#9745F5">Phase 2 Qualifier</span><span
                             style="font-size:.65rem;font-family:monospace;color:var(--secondary)">Mar 2026</span></div>
-                </div>
-                <div class="bento-card reveal-on-scroll rounded-xl"
-                    style="padding:14px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px">
-                    <div>
-                        <div
-                            style="font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:600;color:var(--primary)">
-                            Amazon ML Summer School 2026</div>
-                        <div style="font-size:.7rem;color:var(--on-sv);margin-top:2px">Amazon Science &middot;
-                            Competitive ML Selection Programme</div>
-                    </div>
-                    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0"><span class="award-badge"
-                            style="background:rgba(151, 69, 245, 0.12);color:#9745F5">Top 2.2% &middot;
-                            Cohort</span><span
-                            style="font-size:.65rem;font-family:monospace;color:var(--secondary)">2026</span></div>
                 </div>
             </div>
         </section>
@@ -2156,28 +2052,69 @@
                         updateGitHubWidgetsTheme(dark);
                     } catch (e) { }
                 }
+
                 var saved = localStorage.getItem('theme');
                 applyTheme(saved !== 'light');
-                // Theme toggle logic — dramatic circular clip-path wipe from button position
+
+                // Dynamic Smooth Theme Toggle with Circular Wave Animation (View Transitions API)
                 btn.addEventListener('click', function (e) {
                     var d = !document.documentElement.classList.contains('dark');
+                    
+                    // Animate Icon Rotation & Spring Morph
+                    icon.classList.add('theme-icon-rotating');
+                    setTimeout(function() {
+                        icon.classList.remove('theme-icon-rotating');
+                    }, 400);
+
                     var executeThemeToggle = function () {
                         localStorage.setItem('theme', d ? 'dark' : 'light');
                         applyTheme(d);
-                        playClickSound(900, 'sine', 0.08);
+                        // Dynamic acoustic feedback: bright chime for light, deep warm chime for dark
+                        if (d) {
+                            playClickSound(520, 'sine', 0.12, 0.06); // Dark mode cosmic tone
+                            setTimeout(function() { playClickSound(392, 'sine', 0.15, 0.04); }, 40);
+                        } else {
+                            playClickSound(659, 'triangle', 0.1, 0.06); // Light mode sunburst chime
+                            setTimeout(function() { playClickSound(880, 'sine', 0.15, 0.05); }, 40);
+                        }
                     };
 
-                    if (!document.startViewTransition) {
+                    // Check for View Transitions API and reduced-motion preferences
+                    var prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    if (!document.startViewTransition || prefersReducedMotion) {
                         executeThemeToggle();
-                    } else {
-                        // Pin the wipe origin to the toggle button's center
-                        var rect = btn.getBoundingClientRect();
-                        var x = ((rect.left + rect.right) / 2 / window.innerWidth * 100).toFixed(2) + '%';
-                        var y = ((rect.top + rect.bottom) / 2 / window.innerHeight * 100).toFixed(2) + '%';
-                        document.documentElement.style.setProperty('--vt-x', x);
-                        document.documentElement.style.setProperty('--vt-y', y);
-                        document.startViewTransition(executeThemeToggle);
+                        return;
                     }
+
+                    // Calculate the circular wave origin (exact click coordinate or button center)
+                    var rect = btn.getBoundingClientRect();
+                    var x = (e && e.clientX !== undefined && e.clientX !== 0) ? e.clientX : (rect.left + rect.width / 2);
+                    var y = (e && e.clientY !== undefined && e.clientY !== 0) ? e.clientY : (rect.top + rect.height / 2);
+                    
+                    var endRadius = Math.hypot(
+                        Math.max(x, window.innerWidth - x),
+                        Math.max(y, window.innerHeight - y)
+                    );
+
+                    var transition = document.startViewTransition(function () {
+                        executeThemeToggle();
+                    });
+
+                    transition.ready.then(function () {
+                        document.documentElement.animate(
+                            {
+                                clipPath: [
+                                    'circle(0px at ' + x + 'px ' + y + 'px)',
+                                    'circle(' + endRadius + 'px at ' + x + 'px ' + y + 'px)'
+                                ]
+                            },
+                            {
+                                duration: 520,
+                                easing: 'cubic-bezier(0.2, 0, 0, 1)',
+                                pseudoElement: '::view-transition-new(root)'
+                            }
+                        );
+                    });
                 });
 
 

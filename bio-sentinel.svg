@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="100%" height="100%">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="bg-grad-sentinel" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f0728" />
+      <stop offset="50%" stop-color="#090518" />
+      <stop offset="100%" stop-color="#04020a" />
+    </linearGradient>
+    <linearGradient id="purple-laser" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9333ea" />
+      <stop offset="50%" stop-color="#c084fc" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+    <linearGradient id="emerald-glow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+    <pattern id="bio-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#3b0764" stroke-width="0.5" stroke-opacity="0.35" />
+    </pattern>
+    <filter id="purple-blur" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="640" height="400" rx="16" fill="url(#bg-grad-sentinel)" />
+  <rect width="640" height="400" rx="16" fill="url(#bio-grid)" />
+  <rect width="640" height="400" rx="16" fill="none" stroke="#4c1d95" stroke-width="1.2" stroke-opacity="0.6" />
+
+  <!-- Window Header Bar -->
+  <rect x="0" y="0" width="640" height="42" rx="16" fill="#1e103a" fill-opacity="0.8" />
+  <line x1="0" y1="42" x2="640" y2="42" stroke="#4c1d95" stroke-width="1" stroke-opacity="0.5" />
+  <circle cx="24" cy="21" r="5" fill="#ef4444" opacity="0.85" />
+  <circle cx="40" cy="21" r="5" fill="#f59e0b" opacity="0.85" />
+  <circle cx="56" cy="21" r="5" fill="#10b981" opacity="0.85" />
+
+  <text x="80" y="25" fill="#d8b4fe" font-family="'Space Grotesk', -apple-system, sans-serif" font-size="11" font-weight="600" letter-spacing="1">BIO-SENTINELX // RAG &amp; AGENTIC BIOMEDICAL ENGINE</text>
+  <rect x="510" y="12" width="108" height="18" rx="9" fill="#9333ea" fill-opacity="0.2" stroke="#c084fc" stroke-width="0.8" />
+  <circle cx="522" cy="21" r="3" fill="#c084fc" />
+  <text x="532" y="24" fill="#e9d5ff" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="600">NIT 1st PLACE</text>
+
+  <!-- Metric Pill 1: RAG Queries -->
+  <g transform="translate(24, 60)">
+    <rect width="180" height="68" rx="10" fill="#2e1065" fill-opacity="0.4" stroke="#4c1d95" stroke-width="0.8" />
+    <text x="14" y="24" fill="#a78bfa" font-family="'Inter', sans-serif" font-size="9" font-weight="600" text-transform="uppercase" letter-spacing="0.8">Vector Queries</text>
+    <text x="14" y="52" fill="#e9d5ff" font-family="'Space Grotesk', sans-serif" font-size="22" font-weight="700">1,000+</text>
+    <text x="106" y="50" fill="#c084fc" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="600">Daily RAG</text>
+  </g>
+
+  <!-- Metric Pill 2: Model Inference -->
+  <g transform="translate(216, 60)">
+    <rect width="180" height="68" rx="10" fill="#2e1065" fill-opacity="0.4" stroke="#4c1d95" stroke-width="0.8" />
+    <text x="14" y="24" fill="#a78bfa" font-family="'Inter', sans-serif" font-size="9" font-weight="600" text-transform="uppercase" letter-spacing="0.8">Inference Latency</text>
+    <text x="14" y="52" fill="#38bdf8" font-family="'Space Grotesk', sans-serif" font-size="22" font-weight="700">&lt;150ms</text>
+    <text x="110" y="50" fill="#0284c7" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="600">FastAPI</text>
+  </g>
+
+  <!-- Metric Pill 3: CI/CD Cycles -->
+  <g transform="translate(408, 60)">
+    <rect width="208" height="68" rx="10" fill="#2e1065" fill-opacity="0.4" stroke="#4c1d95" stroke-width="0.8" />
+    <text x="14" y="24" fill="#a78bfa" font-family="'Inter', sans-serif" font-size="9" font-weight="600" text-transform="uppercase" letter-spacing="0.8">CI/CD Automation</text>
+    <text x="14" y="52" fill="#34d399" font-family="'Space Grotesk', sans-serif" font-size="22" font-weight="700">-60%</text>
+    <text x="96" y="50" fill="#10b981" font-family="'Space Grotesk', sans-serif" font-size="10" font-weight="600">Release Cycles</text>
+  </g>
+
+  <!-- Main Visual Area: RAG Vector Search & Agent Topology (Left) -->
+  <g transform="translate(24, 142)">
+    <rect width="372" height="234" rx="12" fill="#1e103a" fill-opacity="0.5" stroke="#4c1d95" stroke-width="0.8" />
+    <text x="16" y="24" fill="#e9d5ff" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="600">LangChain &amp; Hugging Face Agent Workflow</text>
+    <text x="16" y="40" fill="#a78bfa" font-family="'Inter', sans-serif" font-size="9">Multi-Modal Embeddings &middot; 99.9% Uptime</text>
+
+    <!-- Vector space visualization with cosine distance nodes -->
+    <g transform="translate(20, 50)">
+      <!-- Radar grid circles -->
+      <circle cx="100" cy="90" r="70" fill="none" stroke="#4c1d95" stroke-width="0.6" stroke-dasharray="3,3" />
+      <circle cx="100" cy="90" r="45" fill="none" stroke="#6b21a8" stroke-width="0.8" />
+      <circle cx="100" cy="90" r="20" fill="none" stroke="#9333ea" stroke-width="1" />
+      
+      <!-- Query Vector Center Point -->
+      <circle cx="100" cy="90" r="6" fill="#c084fc" filter="url(#purple-blur)" />
+      <circle cx="100" cy="90" r="3.5" fill="#ffffff" />
+      <text x="110" y="86" fill="#f5d0fe" font-family="'Space Grotesk', sans-serif" font-size="8" font-weight="700">Vector Anchor</text>
+
+      <!-- Connected Document embeddings -->
+      <line x1="100" y1="90" x2="60" y2="50" stroke="#c084fc" stroke-width="1" stroke-dasharray="2,2" />
+      <line x1="100" y1="90" x2="145" y2="65" stroke="#c084fc" stroke-width="1" stroke-dasharray="2,2" />
+      <line x1="100" y1="90" x2="130" y2="130" stroke="#c084fc" stroke-width="1" stroke-dasharray="2,2" />
+      
+      <circle cx="60" cy="50" r="4" fill="#38bdf8" />
+      <circle cx="145" cy="65" r="5" fill="#34d399" />
+      <circle cx="130" cy="130" r="4" fill="#f43f5e" />
+
+      <!-- Agent Flow Cards on Right -->
+      <g transform="translate(195, 10)">
+        <rect width="135" height="34" rx="6" fill="#2e1065" stroke="#7e22ce" stroke-width="0.8" />
+        <text x="10" y="16" fill="#e9d5ff" font-family="'Space Grotesk', sans-serif" font-size="8.5" font-weight="700">1. Vector Retrieval</text>
+        <text x="10" y="27" fill="#a78bfa" font-family="'Inter', sans-serif" font-size="7.5">Top-k Dense Matching</text>
+
+        <path d="M 67 34 L 67 44" stroke="#c084fc" stroke-width="1" />
+        
+        <g transform="translate(0, 44)">
+          <rect width="135" height="34" rx="6" fill="#2e1065" stroke="#7e22ce" stroke-width="0.8" />
+          <text x="10" y="16" fill="#e9d5ff" font-family="'Space Grotesk', sans-serif" font-size="8.5" font-weight="700">2. Agent Reranker</text>
+          <text x="10" y="27" fill="#a78bfa" font-family="'Inter', sans-serif" font-size="7.5">Hugging Face ADK</text>
+        </g>
+
+        <path d="M 67 78 L 67 88" stroke="#c084fc" stroke-width="1" />
+
+        <g transform="translate(0, 88)">
+          <rect width="135" height="34" rx="6" fill="#2e1065" stroke="#7e22ce" stroke-width="0.8" />
+          <text x="10" y="16" fill="#e9d5ff" font-family="'Space Grotesk', sans-serif" font-size="8.5" font-weight="700">3. Model Inference</text>
+          <text x="10" y="27" fill="#34d399" font-family="'Inter', sans-serif" font-size="7.5">&lt;150ms Response Time</text>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- Right Panel: Microservice & CI/CD Status -->
+  <g transform="translate(408, 142)">
+    <rect width="208" height="234" rx="12" fill="#1e103a" fill-opacity="0.5" stroke="#4c1d95" stroke-width="0.8" />
+    <text x="14" y="24" fill="#e9d5ff" font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="600">Pipeline Telemetry</text>
+
+    <!-- Pipeline Step 1 -->
+    <g transform="translate(12, 40)">
+      <rect width="184" height="42" rx="6" fill="#2e1065" fill-opacity="0.6" stroke="#4c1d95" stroke-width="0.8" />
+      <circle cx="12" cy="21" r="3.5" fill="#34d399" />
+      <text x="24" y="18" fill="#34d399" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700">Docker Containerization</text>
+      <text x="24" y="32" fill="#c084fc" font-family="'Inter', sans-serif" font-size="8">Multi-arch build passing</text>
+    </g>
+
+    <!-- Pipeline Step 2 -->
+    <g transform="translate(12, 88)">
+      <rect width="184" height="42" rx="6" fill="#2e1065" fill-opacity="0.6" stroke="#4c1d95" stroke-width="0.8" />
+      <circle cx="12" cy="21" r="3.5" fill="#38bdf8" />
+      <text x="24" y="18" fill="#38bdf8" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700">GitHub Actions CI/CD</text>
+      <text x="24" y="32" fill="#c084fc" font-family="'Inter', sans-serif" font-size="8">Automated smoke tests</text>
+    </g>
+
+    <!-- Pipeline Step 3 -->
+    <g transform="translate(12, 136)">
+      <rect width="184" height="42" rx="6" fill="#2e1065" fill-opacity="0.6" stroke="#4c1d95" stroke-width="0.8" />
+      <circle cx="12" cy="21" r="3.5" fill="#a855f7" />
+      <text x="24" y="18" fill="#e9d5ff" font-family="'Space Grotesk', sans-serif" font-size="9" font-weight="700">FastAPI Async Serving</text>
+      <text x="24" y="32" fill="#c084fc" font-family="'Inter', sans-serif" font-size="8">1,000+ daily vector load</text>
+    </g>
+
+    <!-- Pipeline Step 4 -->
+    <g transform="translate(12, 184)">
+      <rect width="184" height="38" rx="6" fill="#2e1065" fill-opacity="0.3" stroke="#4c1d95" stroke-width="0.8" />
+      <circle cx="12" cy="19" r="3.5" fill="#10b981" />
+      <text x="24" y="16" fill="#34d399" font-family="'Space Grotesk', sans-serif" font-size="8.5" font-weight="700">System Availability: 99.9%</text>
+      <text x="24" y="28" fill="#a78bfa" font-family="'Inter', sans-serif" font-size="7.5">Zero downtime failover active</text>
+    </g>
+  </g>
+</svg>
