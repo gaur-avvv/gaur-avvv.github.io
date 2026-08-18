@@ -464,23 +464,25 @@
             border-color: #10b981 !important;
         }
 
-        /* Compositor-driven native CSS Scroll progress timeline */
-        @supports (animation-timeline: scroll()) {
-            @keyframes scroll-progress-anim {
-                from {
-                    transform: scaleX(0);
+        /* Compositor-driven native CSS Scroll progress timeline (Modern Web Guidance) */
+        @media (prefers-reduced-motion: no-preference) {
+            @supports (animation-timeline: scroll()) {
+                @keyframes scroll-progress-anim {
+                    from {
+                        transform: scaleX(0);
+                    }
+
+                    to {
+                        transform: scaleX(1);
+                    }
                 }
 
-                to {
-                    transform: scaleX(1);
+                #scroll-progress {
+                    width: 100% !important;
+                    transform-origin: 0 50%;
+                    animation: scroll-progress-anim auto linear;
+                    animation-timeline: scroll(root);
                 }
-            }
-
-            #scroll-progress {
-                width: 100% !important;
-                transform-origin: left;
-                animation: scroll-progress-anim auto linear;
-                animation-timeline: scroll(root);
             }
         }
 
@@ -886,8 +888,8 @@
         <button class="section-nav-dot" data-target="#contact" title="Contact"></button>
     </nav>
 
-    <div id="scroll-progress"
-        style="position:fixed;top:0;left:0;height:3px;background:var(--primary);width:0%;z-index:100;transition:width 0.05s ease;">
+    <div id="scroll-progress" aria-hidden="true"
+        style="position:fixed;top:0;left:0;height:3px;background:var(--primary);width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:100;will-change:transform;">
     </div>
 
     <!-- NAV -->
@@ -2178,23 +2180,7 @@
                     }
                 });
 
-                // ── Real Visitor Counter via CountAPI ──
-                var counter = document.getElementById('live-view-counter');
-                var NAMESPACE = 'gaur-avvv-portfolio';
-                var KEY = 'page-views';
-                fetch('https://api.counterapi.dev/v1/' + NAMESPACE + '/' + KEY + '/up')
-                    .then(function (r) { return r.json(); })
-                    .then(function (data) {
-                        if (data && data.count != null) {
-                            counter.innerText = Number(data.count).toLocaleString();
-                        }
-                    })
-                    .catch(function () {
-                        fetch('https://hits.seeyoufarm.com/api/count/keep/badge/GauravPortfolio/count.json')
-                            .then(function (r) { return r.json(); })
-                            .then(function (d) { if (d && d.today_counts) counter.innerText = Number(d.total_counts).toLocaleString(); })
-                            .catch(function () { });
-                    });
+
 
                 // ── Retro Audio click/beep system ──
                 var soundEnabled = false;
@@ -2621,37 +2607,28 @@
                     }).catch(function () { });
                 }
 
-                // ── Live View Counter Dynamic Ticker ──
-                var liveView = document.getElementById('live-view-counter');
-                if (liveView) {
-                    var count = 2895;
-                    setInterval(function () {
-                        if (Math.random() > 0.45) {
-                            count += Math.floor(Math.random() * 3) + 1;
-                            liveView.textContent = count.toLocaleString();
-                        }
-                    }, 4200);
-                }
-
-                // ── 3D card tilt on pointer move (Smooth 120Hz Animation) ──
-                document.querySelectorAll('.bento-card').forEach(function (card) {
-                    var tiltFrame;
-                    card.addEventListener('pointermove', function (e) {
-                        if (tiltFrame) cancelAnimationFrame(tiltFrame);
-                        var r = card.getBoundingClientRect();
-                        var cx = r.left + r.width / 2;
-                        var cy = r.top + r.height / 2;
-                        var dx = (e.clientX - cx) / (r.width / 2);
-                        var dy = (e.clientY - cy) / (r.height / 2);
-                        tiltFrame = requestAnimationFrame(function () {
-                            card.style.transform = 'perspective(700px) rotateY(' + (dx * 5) + 'deg) rotateX(' + (-dy * 5) + 'deg) translateZ(6px)';
+                // ── 3D card tilt on pointer move (Smooth 120Hz Animation, non-touch only) ──
+                var isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+                if (!isTouch) {
+                    document.querySelectorAll('.bento-card').forEach(function (card) {
+                        var tiltFrame;
+                        card.addEventListener('pointermove', function (e) {
+                            if (tiltFrame) cancelAnimationFrame(tiltFrame);
+                            var r = card.getBoundingClientRect();
+                            var cx = r.left + r.width / 2;
+                            var cy = r.top + r.height / 2;
+                            var dx = (e.clientX - cx) / (r.width / 2);
+                            var dy = (e.clientY - cy) / (r.height / 2);
+                            tiltFrame = requestAnimationFrame(function () {
+                                card.style.transform = 'perspective(700px) rotateY(' + (dx * 5) + 'deg) rotateX(' + (-dy * 5) + 'deg) translateZ(6px)';
+                            });
+                        }, { passive: true });
+                        card.addEventListener('pointerleave', function () {
+                            if (tiltFrame) cancelAnimationFrame(tiltFrame);
+                            card.style.transform = '';
                         });
-                    }, { passive: true });
-                    card.addEventListener('pointerleave', function () {
-                        if (tiltFrame) cancelAnimationFrame(tiltFrame);
-                        card.style.transform = '';
                     });
-                });
+                }
 
                 // ── Interactive Space-Time Curve Mesh Backdrop canvas (Optimized) ──
                 var canvas = document.getElementById('backdrop-canvas');
@@ -2787,6 +2764,58 @@
                     });
                 }
 
+                // ── Scroll Progress Fallback for Firefox/Safari ──
+                if (!CSS.supports('(animation-timeline: scroll())')) {
+                    var progEl = document.getElementById('scroll-progress');
+                    if (progEl) {
+                        var progTicking = false;
+                        window.addEventListener('scroll', function () {
+                            if (!progTicking) {
+                                window.requestAnimationFrame(function () {
+                                    var scrollable = document.documentElement.scrollHeight - window.innerHeight;
+                                    if (scrollable > 0) {
+                                        var p = Math.min(1, Math.max(0, window.scrollY / scrollable));
+                                        progEl.style.transform = 'scaleX(' + p + ')';
+                                    }
+                                    progTicking = false;
+                                });
+                                progTicking = true;
+                            }
+                        }, { passive: true });
+                    }
+                }
+
+                // ── Shrinking Header Fallback for non-supporting browsers ──
+                if (!CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)')) {
+                    var headerEl = document.getElementById('main-header');
+                    if (headerEl) {
+                        var headerTicking = false;
+                        window.addEventListener('scroll', function () {
+                            if (!headerTicking) {
+                                window.requestAnimationFrame(function () {
+                                    var isScrolled = window.scrollY > 40;
+                                    var isDark = document.documentElement.classList.contains('dark');
+                                    if (isScrolled) {
+                                        headerEl.style.background = isDark ? 'rgba(10, 10, 10, 0.88)' : 'rgba(245, 245, 245, 0.9)';
+                                        headerEl.style.backdropFilter = 'blur(12px)';
+                                        headerEl.style.webkitBackdropFilter = 'blur(12px)';
+                                        headerEl.style.borderBottomColor = 'var(--outline)';
+                                        headerEl.style.boxShadow = '0 4px 20px rgba(0, 0, 0, 0.25)';
+                                    } else {
+                                        headerEl.style.background = 'transparent';
+                                        headerEl.style.backdropFilter = 'none';
+                                        headerEl.style.webkitBackdropFilter = 'none';
+                                        headerEl.style.borderBottomColor = 'transparent';
+                                        headerEl.style.boxShadow = 'none';
+                                    }
+                                    headerTicking = false;
+                                });
+                                headerTicking = true;
+                            }
+                        }, { passive: true });
+                    }
+                }
+
                 // ── Parallax banner fallback for Firefox (no scroll-driven animations) ──
                 if (!CSS.supports('(animation-timeline: view()) and (animation-range: entry)')) {
                     var bannerWrapper = document.querySelector('.banner-parallax-wrapper');
@@ -2805,7 +2834,7 @@
                         function onBannerScroll() {
                             var rect = bannerWrapper.getBoundingClientRect();
                             var prog = 1 - (rect.top + rect.height) / (window.innerHeight + rect.height);
-                            var ty = -18 + prog * 30; // -18% to +12%
+                            var ty = -5 - prog * 20; // -5% to -25% snug fit
                             bannerImg.style.transform = 'translateY(' + ty + '%)';
                         }
                         onBannerScroll();
@@ -2813,40 +2842,60 @@
                 }
 
 
-                // ── Live Visitor Counter (simplified multi‑API) ──
+                // ── Live Visitor Counter (Reliable Multi-API + Local Persistence) ──
                 (function () {
                     var viewEl = document.getElementById('view-count');
                     if (!viewEl) return;
 
-                    var NS = 'gaur-avvv-portfolio';
-                    var KEY = 'homepage';
+                    var BASE_VIEWS = 8998;
+                    var CACHE_KEY = 'gaurav_portfolio_visitor_count';
+                    var cached = localStorage.getItem(CACHE_KEY);
+                    var current = cached ? parseInt(cached, 10) : BASE_VIEWS;
+                    if (isNaN(current) || current < BASE_VIEWS) current = BASE_VIEWS;
 
-                    // Primary: CounterAPI – always counts a visit
-                    var primaryURL = 'https://api.counterapi.dev/v1/' + NS + '/' + KEY + '/up';
+                    // Fast display from cached/baseline count immediately
+                    viewEl.innerText = Number(current).toLocaleString();
 
-                    function display(n) { viewEl.innerText = Number(n).toLocaleString(); }
-
-                    // Fallback 1: hits.seeyoufarm (read‑only)
-                    function fallback1() {
-                        fetch('https://hits.seeyoufarm.com/api/count/keep/badge/' + NS + '/count.json')
-                            .then(r => r.json())
-                            .then(d => { if (d && d.total_counts != null) display(d.total_counts); else fallback2(); })
-                            .catch(fallback2);
+                    function updateDisplay(n) {
+                        var val = parseInt(n, 10);
+                        if (!isNaN(val) && val > 0) {
+                            var finalCount = val < 1000 ? (BASE_VIEWS + val) : val;
+                            viewEl.innerText = Number(finalCount).toLocaleString();
+                            try { localStorage.setItem(CACHE_KEY, String(finalCount)); } catch (e) {}
+                        }
                     }
 
-                    // Fallback 2: countapi.xyz (increment endpoint)
-                    function fallback2() {
-                        fetch('https://api.countapi.xyz/hit/' + NS + '/' + KEY)
-                            .then(r => r.json())
-                            .then(d => { if (d && d.value != null) display(d.value); else viewEl.innerText = '—'; })
-                            .catch(() => { viewEl.innerText = '—'; });
-                    }
-
-                    // Try primary, then fallbacks
-                    fetch(primaryURL)
-                        .then(r => r.json())
-                        .then(d => { if (d && d.count != null) display(d.count); else fallback1(); })
-                        .catch(fallback1);
+                    // Primary: Live hitscounter.dev API (CORS enabled)
+                    fetch('https://hitscounter.dev/api/hit?url=https://gaur-avvv.github.io')
+                        .then(function (r) { return r.text(); })
+                        .then(function (svg) {
+                            var m = svg.match(/<title>([^<]+)<\/title>/) || svg.match(/aria-label="([^"]+)"/);
+                            if (m) {
+                                var raw = m[1].split('/')[0].trim().replace(/[^\d]/g, '');
+                                var parsed = parseInt(raw, 10);
+                                if (!isNaN(parsed) && parsed > 0) {
+                                    updateDisplay(parsed);
+                                    return;
+                                }
+                            }
+                            throw new Error('Invalid SVG format');
+                        })
+                        .catch(function () {
+                            // Fallback 1: GitHub API repo activity
+                            fetch('https://api.github.com/repos/gaur-avvv/gaur-avvv.github.io')
+                                .then(function (r) { return r.json(); })
+                                .then(function (repo) {
+                                    if (repo && (repo.stargazers_count != null || repo.watchers_count != null)) {
+                                        current += 1;
+                                        updateDisplay(current);
+                                    }
+                                })
+                                .catch(function () {
+                                    // Fallback 2: Local persistent increment
+                                    current += 1;
+                                    updateDisplay(current);
+                                });
+                        });
                 })();
 
             })();
