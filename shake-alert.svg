@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="100%" height="100%" overflow="hidden">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 420" width="100%" height="100%" overflow="hidden">
   <defs>
     <linearGradient id="sk-bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#1a0404"/><stop offset="55%" stop-color="#0e0202"/><stop offset="100%" stop-color="#080101"/>
@@ -26,36 +27,39 @@
     </filter>
     <clipPath id="sk-clip"><rect width="800" height="420"/></clipPath>
     <style>
-      @keyframes sk-seismic{
-        0%{stroke-dashoffset:0} 100%{stroke-dashoffset:-160}
+      @keyframes sk-seismic {
+        0% { stroke-dashoffset: 0; }
+        100% { stroke-dashoffset: -160; }
       }
-      @keyframes sk-shock{
-        0%{r:8;opacity:0.9;stroke-width:2} 100%{r:50;opacity:0;stroke-width:0.5}
+      @keyframes sk-shock {
+        0% { r: 8; opacity: 0.9; stroke-width: 2; }
+        100% { r: 50; opacity: 0; stroke-width: 0.5; }
       }
-      @keyframes sk-shock2{
-        0%{r:5;opacity:0.7;stroke-width:2} 100%{r:40;opacity:0;stroke-width:0.5}
+      @keyframes sk-shock2 {
+        0% { r: 5; opacity: 0.7; stroke-width: 2; }
+        100% { r: 40; opacity: 0; stroke-width: 0.5; }
       }
-      @keyframes sk-scanline{
-        0%{transform:translateY(0);opacity:0.04}
-        50%{opacity:0.07}
-        100%{transform:translateY(420px);opacity:0}
+      @keyframes sk-scanline {
+        0% { transform: translateY(0); opacity: 0.04; }
+        50% { opacity: 0.07; }
+        100% { transform: translateY(420px); opacity: 0; }
       }
-      @keyframes sk-fade{from{opacity:0}to{opacity:1}}
-      @keyframes sk-blink{0%,100%{opacity:1}45%,55%{opacity:0.1}}
-      .sk-wave1{stroke-dasharray:8,5;animation:sk-seismic 2.5s linear infinite}
-      .sk-wave2{stroke-dasharray:5,7;animation:sk-seismic 3.5s 0.6s linear infinite}
-      .sk-shock1{animation:sk-shock 2.2s ease-out infinite}
-      .sk-shock2{animation:sk-shock 2.2s 0.7s ease-out infinite}
-      .sk-shock3{animation:sk-shock2 2.2s 1.4s ease-out infinite}
-      .sk-scan{animation:sk-scanline 7s linear infinite}
-      .sk-m1{animation:sk-fade 0.5s 0.1s both}
-      .sk-m2{animation:sk-fade 0.5s 0.3s both}
-      .sk-m3{animation:sk-fade 0.5s 0.5s both}
-      .sk-s1{animation:sk-fade 0.4s 0.2s both}
-      .sk-s2{animation:sk-fade 0.4s 0.45s both}
-      .sk-s3{animation:sk-fade 0.4s 0.7s both}
-      .sk-s4{animation:sk-fade 0.4s 0.95s both}
-      .sk-blink{animation:sk-blink 1.4s ease-in-out infinite}
+      @keyframes sk-fade { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes sk-blink { 0%, 100% { opacity: 1; } 45%, 55% { opacity: 0.1; } }
+      .sk-wave1 { stroke-dasharray: 8, 5; animation: sk-seismic 2.5s linear infinite; }
+      .sk-wave2 { stroke-dasharray: 5, 7; animation: sk-seismic 3.5s 0.6s linear infinite; }
+      .sk-shock1 { animation: sk-shock 2.2s ease-out infinite; }
+      .sk-shock2 { animation: sk-shock 2.2s 0.7s ease-out infinite; }
+      .sk-shock3 { animation: sk-shock2 2.2s 1.4s ease-out infinite; }
+      .sk-scan { animation: sk-scanline 7s linear infinite; }
+      .sk-m1 { animation: sk-fade 0.5s 0.1s both; }
+      .sk-m2 { animation: sk-fade 0.5s 0.3s both; }
+      .sk-m3 { animation: sk-fade 0.5s 0.5s both; }
+      .sk-s1 { animation: sk-fade 0.4s 0.2s both; }
+      .sk-s2 { animation: sk-fade 0.4s 0.45s both; }
+      .sk-s3 { animation: sk-fade 0.4s 0.7s both; }
+      .sk-s4 { animation: sk-fade 0.4s 0.95s both; }
+      .sk-blink { animation: sk-blink 1.4s ease-in-out infinite; }
     </style>
   </defs>
 

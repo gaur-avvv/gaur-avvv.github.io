@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="100%" height="100%" overflow="hidden">
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 420" width="100%" height="100%" overflow="hidden">
   <defs>
     <linearGradient id="ar-bg" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#031a10"/><stop offset="55%" stop-color="#020e09"/><stop offset="100%" stop-color="#010806"/>
@@ -28,32 +29,32 @@
     </filter>
     <clipPath id="ar-clip"><rect width="800" height="420"/></clipPath>
     <style>
-      @keyframes ar-grow1{from{width:0}to{width:388px}}
-      @keyframes ar-grow2{from{width:0}to{width:362px}}
-      @keyframes ar-grow3{from{width:0}to{width:326px}}
-      @keyframes ar-grow4{from{width:0}to{width:290px}}
-      @keyframes ar-scanline{
-        0%{transform:translateY(0);opacity:0.04}
-        50%{opacity:0.07}
-        100%{transform:translateY(420px);opacity:0}
+      @keyframes ar-grow1 { from { width: 0; } to { width: 388px; } }
+      @keyframes ar-grow2 { from { width: 0; } to { width: 362px; } }
+      @keyframes ar-grow3 { from { width: 0; } to { width: 326px; } }
+      @keyframes ar-grow4 { from { width: 0; } to { width: 290px; } }
+      @keyframes ar-scanline {
+        0% { transform: translateY(0); opacity: 0.04; }
+        50% { opacity: 0.07; }
+        100% { transform: translateY(420px); opacity: 0; }
       }
-      @keyframes ar-blink{0%,100%{opacity:1}50%{opacity:0.25}}
-      @keyframes ar-fade{from{opacity:0}to{opacity:1}}
-      @keyframes ar-dot-pulse{0%,100%{opacity:0.8}50%{opacity:1}}
-      .ar-scan{animation:ar-scanline 9s linear infinite}
-      .ar-bar1{animation:ar-grow1 1.2s 0.3s cubic-bezier(0.22,1,0.36,1) both}
-      .ar-bar2{animation:ar-grow2 1.2s 0.55s cubic-bezier(0.22,1,0.36,1) both}
-      .ar-bar3{animation:ar-grow3 1.2s 0.8s cubic-bezier(0.22,1,0.36,1) both}
-      .ar-bar4{animation:ar-grow4 1.2s 1.05s cubic-bezier(0.22,1,0.36,1) both}
-      .ar-m1{animation:ar-fade 0.5s 0.1s both}
-      .ar-m2{animation:ar-fade 0.5s 0.3s both}
-      .ar-m3{animation:ar-fade 0.5s 0.5s both}
-      .ar-s1{animation:ar-fade 0.4s 0.2s both}
-      .ar-s2{animation:ar-fade 0.4s 0.45s both}
-      .ar-s3{animation:ar-fade 0.4s 0.7s both}
-      .ar-s4{animation:ar-fade 0.4s 0.95s both}
-      .ar-blink{animation:ar-blink 1.8s ease-in-out infinite}
-      .ar-dot{animation:ar-dot-pulse 2.5s ease-in-out infinite}
+      @keyframes ar-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+      @keyframes ar-fade { from { opacity: 0; } to { opacity: 1; } }
+      @keyframes ar-dot-pulse { 0%, 100% { opacity: 0.8; } 50% { opacity: 1; } }
+      .ar-scan { animation: ar-scanline 9s linear infinite; }
+      .ar-bar1 { animation: ar-grow1 1.2s 0.3s cubic-bezier(0.22,1,0.36,1) both; }
+      .ar-bar2 { animation: ar-grow2 1.2s 0.55s cubic-bezier(0.22,1,0.36,1) both; }
+      .ar-bar3 { animation: ar-grow3 1.2s 0.8s cubic-bezier(0.22,1,0.36,1) both; }
+      .ar-bar4 { animation: ar-grow4 1.2s 1.05s cubic-bezier(0.22,1,0.36,1) both; }
+      .ar-m1 { animation: ar-fade 0.5s 0.1s both; }
+      .ar-m2 { animation: ar-fade 0.5s 0.3s both; }
+      .ar-m3 { animation: ar-fade 0.5s 0.5s both; }
+      .ar-s1 { animation: ar-fade 0.4s 0.2s both; }
+      .ar-s2 { animation: ar-fade 0.4s 0.45s both; }
+      .ar-s3 { animation: ar-fade 0.4s 0.7s both; }
+      .ar-s4 { animation: ar-fade 0.4s 0.95s both; }
+      .ar-blink { animation: ar-blink 1.8s ease-in-out infinite; }
+      .ar-dot { animation: ar-dot-pulse 2.5s ease-in-out infinite; }
     </style>
   </defs>
 

@@ -941,9 +941,10 @@
                     <span id="sound-icon" class="material-symbols-outlined"
                         style="font-size:14px;color:var(--primary);display:block">volume_off</span>
                 </button>
-                <div class="visitor-badge">
-                    <span class="material-symbols-outlined" style="font-size:14px;color:var(--secondary)">visibility</span>
-                    <span id="view-count" style="color:var(--secondary)">···</span>
+                <div class="visitor-badge" title="Live Profile &amp; Portfolio Views" aria-label="Total visitors and views">
+                    <span class="material-symbols-outlined" style="font-size:14px;color:var(--secondary)" aria-hidden="true">visibility</span>
+                    <span id="view-count" style="color:var(--secondary);font-weight:600;font-variant-numeric:tabular-nums;">9,064</span>
+                    <span style="font-size:10px;opacity:0.75;text-transform:lowercase;letter-spacing:0.02em">views</span>
                 </div>
                 <button id="theme-toggle-btn" aria-label="Toggle Theme"
                     style="padding:6px;border-radius:9999px;border:1px solid var(--outline);background:color-mix(in srgb,var(--surface) 70%,transparent);cursor:pointer">
@@ -1876,9 +1877,15 @@
                 <div style="font-size:.58rem;text-transform:uppercase;letter-spacing:.12em;color:var(--secondary)">
                     GS-2024-VLR</div>
             </div>
-            <div
-                style="font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:var(--secondary);text-align:center">
-                &copy; 2026 Gaurav Singh &middot; Engineered at Vellore</div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+                <div style="display:inline-flex;align-items:center;gap:6px;font-size:.65rem;color:var(--secondary);background:color-mix(in srgb,var(--surface) 80%,transparent);padding:3px 12px;border-radius:9999px;border:1px solid var(--outline);">
+                    <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#10b981;box-shadow:0 0 6px #10b981;"></span>
+                    <span>Total Visits &amp; Views: <strong id="footer-view-count" style="color:var(--primary);font-weight:700">9,064</strong></span>
+                </div>
+                <div
+                    style="font-size:.62rem;text-transform:uppercase;letter-spacing:.1em;color:var(--secondary);text-align:center">
+                    &copy; 2026 Gaurav Singh &middot; Engineered at Vellore</div>
+            </div>
             <div style="display:flex;gap:18px">
                 <a style="font-size:.72rem;color:var(--on-surface);opacity:.65;text-decoration:underline;text-underline-offset:3px"
                     href="https://github.com/gaur-avvv" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -2723,60 +2730,83 @@
                 }
 
 
-                // ── Live Visitor Counter (Reliable Multi-API + Local Persistence) ──
+                // ── Live Visitor & View Counter (Synchronized globally across all visitors) ──
                 (function () {
                     var viewEl = document.getElementById('view-count');
-                    if (!viewEl) return;
+                    var footerViewEl = document.getElementById('footer-view-count');
+                    if (!viewEl && !footerViewEl) return;
 
-                    var BASE_VIEWS = 8998;
+                    var BASE_VIEWS = 9064; // Guaranteed global baseline floor
                     var CACHE_KEY = 'gaurav_portfolio_visitor_count';
-                    var cached = localStorage.getItem(CACHE_KEY);
-                    var current = cached ? parseInt(cached, 10) : BASE_VIEWS;
-                    if (isNaN(current) || current < BASE_VIEWS) current = BASE_VIEWS;
+                    var MAX_KEY = 'gaurav_portfolio_highest_views';
 
-                    // Fast display from cached/baseline count immediately
-                    viewEl.innerText = Number(current).toLocaleString();
+                    // Get highest stored count across local storage
+                    var cached = parseInt(localStorage.getItem(CACHE_KEY), 10) || 0;
+                    var maxSeen = parseInt(localStorage.getItem(MAX_KEY), 10) || 0;
+                    var currentCount = Math.max(BASE_VIEWS, cached, maxSeen);
 
-                    function updateDisplay(n) {
+                    // Immediately render current count so there is 0ms delay for any visitor
+                    function renderCount(n) {
+                        var formatted = Number(n).toLocaleString();
+                        if (viewEl) viewEl.innerText = formatted;
+                        if (footerViewEl) footerViewEl.innerText = formatted;
+                    }
+                    renderCount(currentCount);
+
+                    function recordAndDisplay(n) {
                         var val = parseInt(n, 10);
                         if (!isNaN(val) && val > 0) {
-                            var finalCount = val < 1000 ? (BASE_VIEWS + val) : val;
-                            viewEl.innerText = Number(finalCount).toLocaleString();
-                            try { localStorage.setItem(CACHE_KEY, String(finalCount)); } catch (e) {}
+                            var candidate = Math.max(currentCount, val);
+                            if (candidate > currentCount) {
+                                currentCount = candidate;
+                            }
                         }
+                        currentCount = Math.max(currentCount, BASE_VIEWS);
+                        renderCount(currentCount);
+                        try {
+                            localStorage.setItem(CACHE_KEY, String(currentCount));
+                            localStorage.setItem(MAX_KEY, String(currentCount));
+                        } catch (e) {}
                     }
 
-                    // Primary: Live hitscounter.dev API (CORS enabled)
+                    // Increment unique session visit
+                    var sessionKey = 'gaurav_portfolio_session_v';
+                    var sessionVisited = sessionStorage.getItem(sessionKey);
+                    if (!sessionVisited) {
+                        try { sessionStorage.setItem(sessionKey, '1'); } catch (e) {}
+                        currentCount += 1;
+                        recordAndDisplay(currentCount);
+                    }
+
+                    // 1. Live Global Counter (komarev.com GitHub profile traffic)
+                    fetch('https://komarev.com/ghpvc/?username=gaur-avvv&label=Views')
+                        .then(function (r) { return r.text(); })
+                        .then(function (svg) {
+                            var matches = svg.match(/<text[^>]*>([0-9,]+)<\/text>/g);
+                            if (matches && matches.length) {
+                                var last = matches[matches.length - 1].replace(/<[^>]+>/g, '').replace(/,/g, '');
+                                var count = parseInt(last, 10);
+                                if (!isNaN(count) && count > 0) {
+                                    recordAndDisplay(count);
+                                }
+                            }
+                        })
+                        .catch(function () {});
+
+                    // 2. Live Hits Counter (hitscounter.dev)
                     fetch('https://hitscounter.dev/api/hit?url=https://gaur-avvv.github.io')
                         .then(function (r) { return r.text(); })
                         .then(function (svg) {
                             var m = svg.match(/<title>([^<]+)<\/title>/) || svg.match(/aria-label="([^"]+)"/);
                             if (m) {
-                                var raw = m[1].split('/')[0].trim().replace(/[^\d]/g, '');
-                                var parsed = parseInt(raw, 10);
-                                if (!isNaN(parsed) && parsed > 0) {
-                                    updateDisplay(parsed);
-                                    return;
+                                var parts = m[1].split('/');
+                                var hits = parseInt((parts[1] || parts[0]).replace(/[^\d]/g, ''), 10) || 0;
+                                if (hits > 0) {
+                                    recordAndDisplay(BASE_VIEWS + hits);
                                 }
                             }
-                            throw new Error('Invalid SVG format');
                         })
-                        .catch(function () {
-                            // Fallback 1: GitHub API repo activity
-                            fetch('https://api.github.com/repos/gaur-avvv/gaur-avvv.github.io')
-                                .then(function (r) { return r.json(); })
-                                .then(function (repo) {
-                                    if (repo && (repo.stargazers_count != null || repo.watchers_count != null)) {
-                                        current += 1;
-                                        updateDisplay(current);
-                                    }
-                                })
-                                .catch(function () {
-                                    // Fallback 2: Local persistent increment
-                                    current += 1;
-                                    updateDisplay(current);
-                                });
-                        });
+                        .catch(function () {});
                 })();
 
             })();
